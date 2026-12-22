@@ -22,8 +22,12 @@ const ALL_MONTHS: { number: MonthNumber; short: string; label: string }[] = [
 /**
  * Amplitudes deterministas (0.16 a 1.0) para dibujar una forma de onda .wav
  * orgánica a lo largo de los 12 meses sin Math.random() (seguro en SSR).
+ *
+ * Usamos 11 intervalos × 8 barras + 1 barra final = 89 barras para que cada
+ * punto de mes (Ene..Dic) caiga exactamente sobre una barra (índices 0, 8, 16…88).
  */
-const WAV_BAR_COUNT = 88;
+const BARS_PER_MONTH = 8;
+const WAV_BAR_COUNT = BARS_PER_MONTH * (ALL_MONTHS.length - 1) + 1;
 const WAV_BARS = Array.from({ length: WAV_BAR_COUNT }, (_, i) => {
   const t = i / (WAV_BAR_COUNT - 1);
   const envelope =
@@ -31,10 +35,12 @@ const WAV_BARS = Array.from({ length: WAV_BAR_COUNT }, (_, i) => {
     0.35 * Math.sin(t * Math.PI * 5.2 + 0.4) +
     0.2 * Math.cos(t * Math.PI * 13.7);
   const micro = 0.5 + 0.5 * Math.sin(i * 1.93 + 0.7);
+  const isMonthTick = i % BARS_PER_MONTH === 0;
   const amp = Math.max(0.16, Math.min(1, envelope * (0.55 + 0.45 * micro)));
   return {
     x: Number((t * 1000).toFixed(2)),
-    height: Number((amp * 22).toFixed(2)),
+    height: Number(((isMonthTick ? Math.max(amp, 0.58) : amp) * 22).toFixed(2)),
+    isMonthTick,
   };
 });
 
@@ -54,8 +60,12 @@ const STATIC_BG_WAVEFORM = (
         x2={bar.x}
         y1={14 - bar.height * 0.28}
         y2={14 + bar.height * 0.28}
-        stroke="rgba(255,255,255,0.14)"
-        strokeWidth="2.2"
+        stroke={
+          bar.isMonthTick
+            ? "rgba(255,255,255,0.28)"
+            : "rgba(255,255,255,0.14)"
+        }
+        strokeWidth={bar.isMonthTick ? "2.6" : "2.2"}
         strokeLinecap="round"
       />
     ))}
@@ -93,11 +103,11 @@ export const MonthTimeline = memo(function MonthTimeline({
 
   return (
     <nav
-      aria-label={`Archivo del selector ${year}`}
+      aria-label={`Selección mensual ${year}`}
       className="flex flex-col gap-2"
     >
       <div className="flex items-center justify-between font-mono text-[11px] text-zinc-500 sm:text-xs">
-        <span>Archivo del selector</span>
+        <span>Selección mensual</span>
         <span className="tabular-nums">{months.length} / 12 sesiones</span>
       </div>
 
