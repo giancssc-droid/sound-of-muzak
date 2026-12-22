@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #000000;
+  --surface: #0b0b0e;
+  --surface-elevated: #141418;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --text-primary: #f4f4f5;
+  --text-muted: #9a9aa6;
+
+  /* Variables dinámicas: en Fase 2 cambiarán según la portada activa */
+  --accent-bg: #1f2937;
+  --accent-primary: #e4e4e7;
+  --accent-glow: rgba(148, 163, 184, 0.16);
+}
+
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-muted: var(--text-muted);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+}

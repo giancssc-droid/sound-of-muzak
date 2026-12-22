@@ -1,0 +1,679 @@
+{
+  "year": 2027,
+  "generatedAt": "2026-12-22T02:15:39.312Z",
+  "months": [
+    {
+      "month": 1,
+      "label": "Enero",
+      "albums": [
+        {
+          "spotifyAlbumId": "5vkqYmiPBYLaalcmjujWxK",
+          "featured": true,
+          "review": "El disco perfecto para arrancar el año despacio: íntimo, cálido y lleno de capas que siempre revelan un detalle nuevo con audífonos.",
+          "favoriteTrack": "Weird Fishes/ Arpeggi",
+          "title": "In Rainbows",
+          "artist": "Radiohead",
+          "releaseYear": 2007,
+          "coverUrl": "https://i.scdn.co/image/ab67616d0000b273de3c04b5fc750b68899b20a9",
+          "spotifyUrl": "https://open.spotify.com/album/5vkqYmiPBYLaalcmjujWxK",
+          "totalTracks": 10,
+          "tracks": [
+            {
+              "number": 1,
+              "name": "15 Step",
+              "durationMs": 237293
+            },
+            {
+              "number": 2,
+              "name": "Bodysnatchers",
+              "durationMs": 242293
+            },
+            {
+              "number": 3,
+              "name": "Nude",
+              "durationMs": 255386
+            },
+            {
+              "number": 4,
+              "name": "Weird Fishes / Arpeggi",
+              "durationMs": 318186
+            },
+            {
+              "number": 5,
+              "name": "All I Need",
+              "durationMs": 228746
+            },
+            {
+              "number": 6,
+              "name": "Faust Arp",
+              "durationMs": 129679
+            },
+            {
+              "number": 7,
+              "name": "Reckoner",
+              "durationMs": 290213
+            },
+            {
+              "number": 8,
+              "name": "House Of Cards",
+              "durationMs": 328293
+            },
+            {
+              "number": 9,
+              "name": "Jigsaw Falling Into Place",
+              "durationMs": 248893
+            },
+            {
+              "number": 10,
+              "name": "Videotape",
+              "durationMs": 279634
+            }
+          ],
+          "palette": {
+            "dominant": "#882621",
+            "accent": "#e0802b",
+            "muted": "#ea8971"
+          }
+        },
+        {
+          "spotifyAlbumId": "2rIdWbXPjcq8K7BCccBhhC",
+          "featured": false,
+          "review": "Un viaje electrónico y melódico que suena como entrar a un cuarto azul a las dos de la mañana. Imposible poner solo un tema.",
+          "favoriteTrack": "Puente",
+          "title": "Bocanada",
+          "artist": "Gustavo Cerati",
+          "releaseYear": 1999,
+          "coverUrl": "https://i.scdn.co/image/ab67616d0000b2731152471596980e1bba03b6ab",
+          "spotifyUrl": "https://open.spotify.com/album/2rIdWbXPjcq8K7BCccBhhC",
+          "totalTracks": 15,
+          "tracks": [
+            {
+              "number": 1,
+              "name": "Tabú",
+              "durationMs": 288983
+            },
+            {
+              "number": 2,
+              "name": "Engaña",
+              "durationMs": 251357
+            },
+            {
+              "number": 3,
+              "name": "Bocanada",
+              "durationMs": 249171
+            },
+            {
+              "number": 4,
+              "name": "Puente",
+              "durationMs": 274444
+            },
+            {
+              "number": 5,
+              "name": "Rio Babel",
+              "durationMs": 298850
+            },
+            {
+              "number": 6,
+              "name": "Beautiful",
+              "durationMs": 446538
+            },
+            {
+              "number": 7,
+              "name": "Perdonar Es Divino",
+              "durationMs": 318912
+            },
+            {
+              "number": 8,
+              "name": "Verbo Carne",
+              "durationMs": 281729
+            },
+            {
+              "number": 9,
+              "name": "Raíz",
+              "durationMs": 244017
+            },
+            {
+              "number": 10,
+              "name": "Y Si el Humo Está en Foco...",
+              "durationMs": 295847
+            },
+            {
+              "number": 11,
+              "name": "Paseo Inmoral",
+              "durationMs": 330999
+            },
+            {
+              "number": 12,
+              "name": "Aquí & Ahora (Los Primeros 3 Minutos)",
+              "durationMs": 233555
+            },
+            {
+              "number": 13,
+              "name": "Aquí & Ahora (Y Después)",
+              "durationMs": 141785
+            },
+            {
+              "number": 14,
+              "name": "Alma",
+              "durationMs": 277221
+            },
+            {
+              "number": 15,
+              "name": "Balsa",
+              "durationMs": 312815
+            }
+          ],
+          "palette": {
+            "dominant": "#3d5496",
+            "accent": "#387cbc",
+            "muted": "#7bc6eb"
+          }
+        },
+        {
+          "spotifyAlbumId": "3mH6qwIy9crq0I9YQbOuDf",
+          "featured": false,
+          "review": "Nostalgia minimalista que se siente más como un diario personal que como un álbum tradicional. Me acompañó en cada caminata de enero.",
+          "favoriteTrack": "Nights",
+          "title": "Blonde",
+          "artist": "Frank Ocean",
+          "releaseYear": 2016,
+          "coverUrl": "https://i.scdn.co/image/ab67616d0000b273c5649add07ed3720be9d5526",
+          "spotifyUrl": "https://open.spotify.com/album/3mH6qwIy9crq0I9YQbOuDf",
+          "totalTracks": 17,
+          "tracks": [
+            {
+              "number": 1,
+              "name": "Nikes",
+              "durationMs": 314075
+            },
+            {
+              "number": 2,
+              "name": "Ivy",
+              "durationMs": 249191
+            },
+            {
+              "number": 3,
+              "name": "Pink + White",
+              "durationMs": 184516
+            },
+            {
+              "number": 4,
+              "name": "Be Yourself",
+              "durationMs": 86943
+            },
+            {
+              "number": 5,
+              "name": "Solo",
+              "durationMs": 257380
+            },
+            {
+              "number": 6,
+              "name": "Skyline To",
+              "durationMs": 184600
+            },
+            {
+              "number": 7,
+              "name": "Self Control",
+              "durationMs": 249667
+            },
+            {
+              "number": 8,
+              "name": "Good Guy",
+              "durationMs": 66786
+            },
+            {
+              "number": 9,
+              "name": "Nights",
+              "durationMs": 307151
+            },
+            {
+              "number": 10,
+              "name": "Solo (Reprise)",
+              "durationMs": 78742
+            },
+            {
+              "number": 11,
+              "name": "Pretty Sweet",
+              "durationMs": 158478
+            },
+            {
+              "number": 12,
+              "name": "Facebook Story",
+              "durationMs": 68588
+            },
+            {
+              "number": 13,
+              "name": "Close To You",
+              "durationMs": 85754
+            },
+            {
+              "number": 14,
+              "name": "White Ferrari",
+              "durationMs": 248807
+            },
+            {
+              "number": 15,
+              "name": "Seigfried",
+              "durationMs": 334570
+            },
+            {
+              "number": 16,
+              "name": "Godspeed",
+              "durationMs": 177922
+            },
+            {
+              "number": 17,
+              "name": "Futura Free",
+              "durationMs": 564165
+            }
+          ],
+          "palette": {
+            "dominant": "#552f20",
+            "accent": "#c46b4b",
+            "muted": "#deac9b"
+          }
+        },
+        {
+          "spotifyAlbumId": "4m2880jivSbbyEGAKfITCa",
+          "featured": false,
+          "review": "Producción analógica impecable para levantar el ánimo. Puro groove cinematográfico sin un segundo de relleno.",
+          "favoriteTrack": "Touch",
+          "title": "Random Access Memories",
+          "artist": "Daft Punk",
+          "releaseYear": 2013,
+          "coverUrl": "https://i.scdn.co/image/ab67616d0000b2739b9b36b0e22870b9f542d937",
+          "spotifyUrl": "https://open.spotify.com/album/4m2880jivSbbyEGAKfITCa",
+          "totalTracks": 13,
+          "tracks": [
+            {
+              "number": 1,
+              "name": "Give Life Back to Music",
+              "durationMs": 275386
+            },
+            {
+              "number": 2,
+              "name": "The Game of Love",
+              "durationMs": 322146
+            },
+            {
+              "number": 3,
+              "name": "Giorgio by Moroder",
+              "durationMs": 544626
+            },
+            {
+              "number": 4,
+              "name": "Within",
+              "durationMs": 228506
+            },
+            {
+              "number": 5,
+              "name": "Instant Crush (feat. Julian Casablancas)",
+              "durationMs": 337560
+            },
+            {
+              "number": 6,
+              "name": "Lose Yourself to Dance (feat. Pharrell Williams)",
+              "durationMs": 353893
+            },
+            {
+              "number": 7,
+              "name": "Touch (feat. Paul Williams)",
+              "durationMs": 498960
+            },
+            {
+              "number": 8,
+              "name": "Get Lucky (feat. Pharrell Williams and Nile Rodgers)",
+              "durationMs": 369626
+            },
+            {
+              "number": 9,
+              "name": "Beyond",
+              "durationMs": 290240
+            },
+            {
+              "number": 10,
+              "name": "Motherboard",
+              "durationMs": 341653
+            },
+            {
+              "number": 11,
+              "name": "Fragments of Time (feat. Todd Edwards)",
+              "durationMs": 279773
+            },
+            {
+              "number": 12,
+              "name": "Doin' it Right (feat. Panda Bear)",
+              "durationMs": 251293
+            },
+            {
+              "number": 13,
+              "name": "Contact",
+              "durationMs": 383626
+            }
+          ],
+          "palette": {
+            "dominant": "#684227",
+            "accent": "#c4843c",
+            "muted": "#f4e079"
+          }
+        }
+      ]
+    },
+    {
+      "month": 2,
+      "label": "Febrero",
+      "albums": [
+        {
+          "spotifyAlbumId": "1vhEG3tznbXm0Gi8nvCr2k",
+          "featured": true,
+          "review": "Importado automático desde tu playlist Febrero 2027. Edita esta reseña en data/curation.json cuando quieras.",
+          "favoriteTrack": "Norway",
+          "title": "Rooted",
+          "artist": "Midnight Generation",
+          "releaseYear": 2026,
+          "coverUrl": "https://i.scdn.co/image/ab67616d0000b2737a2bdbb24aa4ec683141005a",
+          "spotifyUrl": "https://open.spotify.com/album/1vhEG3tznbXm0Gi8nvCr2k",
+          "totalTracks": 10,
+          "tracks": [
+            {
+              "number": 1,
+              "name": "Premium Delivery",
+              "durationMs": 216120
+            },
+            {
+              "number": 2,
+              "name": "Norway",
+              "durationMs": 238013
+            },
+            {
+              "number": 3,
+              "name": "Be My Lover",
+              "durationMs": 221680
+            },
+            {
+              "number": 4,
+              "name": "Rumba!",
+              "durationMs": 298386
+            },
+            {
+              "number": 5,
+              "name": "Almost My Own",
+              "durationMs": 228213
+            },
+            {
+              "number": 6,
+              "name": "El Rap De Piter Pan",
+              "durationMs": 264066
+            },
+            {
+              "number": 7,
+              "name": "Runaways",
+              "durationMs": 269880
+            },
+            {
+              "number": 8,
+              "name": "Livin' On A Heartbeat",
+              "durationMs": 226026
+            },
+            {
+              "number": 9,
+              "name": "To Be Someone",
+              "durationMs": 325986
+            },
+            {
+              "number": 10,
+              "name": "Can You Tell Me How You Feel?",
+              "durationMs": 340840
+            }
+          ],
+          "palette": {
+            "dominant": "#683c1d",
+            "accent": "#e18a1e",
+            "muted": "#db92ac"
+          }
+        },
+        {
+          "spotifyAlbumId": "5vRfIDOPJHy3W2wHWbzLlE",
+          "featured": false,
+          "review": "Agregado desde tu playlist de Febrero. Escribe tu reseña en data/curation.json cuando quieras.",
+          "favoriteTrack": "Chum",
+          "title": "Doris",
+          "artist": "Earl Sweatshirt",
+          "releaseYear": 2013,
+          "coverUrl": "https://i.scdn.co/image/ab67616d0000b27346f9bf1154c7205b0e8b1667",
+          "spotifyUrl": "https://open.spotify.com/album/5vRfIDOPJHy3W2wHWbzLlE",
+          "totalTracks": 15,
+          "tracks": [
+            {
+              "number": 1,
+              "name": "Pre (feat. SK La' Flare)",
+              "durationMs": 172493
+            },
+            {
+              "number": 2,
+              "name": "Burgundy (feat. Vince Staples)",
+              "durationMs": 127413
+            },
+            {
+              "number": 3,
+              "name": "20 Wave Caps (feat. Domo Genesis)",
+              "durationMs": 132373
+            },
+            {
+              "number": 4,
+              "name": "Sunday (feat. Frank Ocean)",
+              "durationMs": 205800
+            },
+            {
+              "number": 5,
+              "name": "Hive (feat. Vince Staples & Casey Veggies)",
+              "durationMs": 277240
+            },
+            {
+              "number": 6,
+              "name": "Chum",
+              "durationMs": 243773
+            },
+            {
+              "number": 7,
+              "name": "Sasquatch (feat. Tyler, The Creator)",
+              "durationMs": 168240
+            },
+            {
+              "number": 8,
+              "name": "Centurion (feat. Vince Staples)",
+              "durationMs": 183960
+            },
+            {
+              "number": 9,
+              "name": "523",
+              "durationMs": 91626
+            },
+            {
+              "number": 10,
+              "name": "Uncle Al",
+              "durationMs": 52626
+            },
+            {
+              "number": 11,
+              "name": "Guild (feat. Mac Miller)",
+              "durationMs": 233720
+            },
+            {
+              "number": 12,
+              "name": "Molasses (feat. RZA)",
+              "durationMs": 136440
+            },
+            {
+              "number": 13,
+              "name": "Whoa (feat. Tyler, The Creator)",
+              "durationMs": 196426
+            },
+            {
+              "number": 14,
+              "name": "Hoarse",
+              "durationMs": 232373
+            },
+            {
+              "number": 15,
+              "name": "Knight (feat. Domo Genesis)",
+              "durationMs": 193920
+            }
+          ],
+          "palette": {
+            "dominant": "#6a671a",
+            "accent": "#dad66b",
+            "muted": "#e0dd84"
+          }
+        },
+        {
+          "spotifyAlbumId": "4HFO9PDRxsdbcegkcNhxgz",
+          "featured": false,
+          "review": "Agregado desde tu playlist de Febrero. Escribe tu reseña en data/curation.json cuando quieras.",
+          "favoriteTrack": "Texas Sun",
+          "title": "Texas Sun",
+          "artist": "Khruangbin, Leon Bridges",
+          "releaseYear": 2020,
+          "coverUrl": "https://i.scdn.co/image/ab67616d0000b273ff26bd277274b27f249cc638",
+          "spotifyUrl": "https://open.spotify.com/album/4HFO9PDRxsdbcegkcNhxgz",
+          "totalTracks": 4,
+          "tracks": [
+            {
+              "number": 1,
+              "name": "Texas Sun",
+              "durationMs": 252811
+            },
+            {
+              "number": 2,
+              "name": "Midnight",
+              "durationMs": 314683
+            },
+            {
+              "number": 3,
+              "name": "C-Side",
+              "durationMs": 283406
+            },
+            {
+              "number": 4,
+              "name": "Conversion",
+              "durationMs": 406141
+            }
+          ],
+          "palette": {
+            "dominant": "#146d87",
+            "accent": "#d99123",
+            "muted": "#f4e4d4"
+          }
+        },
+        {
+          "spotifyAlbumId": "4tdwEMuRoeI9QzF5wkuMkk",
+          "featured": false,
+          "review": "Agregado desde tu playlist de Febrero. Escribe tu reseña en data/curation.json cuando quieras.",
+          "favoriteTrack": "One At A Time",
+          "title": "One At A Time",
+          "artist": "Poté",
+          "releaseYear": 2026,
+          "coverUrl": "https://i.scdn.co/image/ab67616d0000b27399bdb78475864cc6a092c790",
+          "spotifyUrl": "https://open.spotify.com/album/4tdwEMuRoeI9QzF5wkuMkk",
+          "totalTracks": 1,
+          "tracks": [
+            {
+              "number": 1,
+              "name": "One At A Time",
+              "durationMs": 269854
+            }
+          ],
+          "palette": {
+            "dominant": "#920406",
+            "accent": "#f30404",
+            "muted": "#fc7c7c"
+          }
+        },
+        {
+          "spotifyAlbumId": "74ExA1UleSA3kSC0TyNObv",
+          "featured": false,
+          "review": "Agregado desde tu playlist de Febrero. Escribe tu reseña en data/curation.json cuando quieras.",
+          "favoriteTrack": "Supernova",
+          "title": "Legendary Love",
+          "artist": "Snoh Aalegra",
+          "releaseYear": 2026,
+          "coverUrl": "https://i.scdn.co/image/ab67616d0000b27376f43fb861247fec28b3d7a9",
+          "spotifyUrl": "https://open.spotify.com/album/74ExA1UleSA3kSC0TyNObv",
+          "totalTracks": 13,
+          "tracks": [
+            {
+              "number": 1,
+              "name": "Run Free",
+              "durationMs": 174013
+            },
+            {
+              "number": 2,
+              "name": "I Love You",
+              "durationMs": 197760
+            },
+            {
+              "number": 3,
+              "name": "Karma",
+              "durationMs": 209453
+            },
+            {
+              "number": 4,
+              "name": "Danger",
+              "durationMs": 113160
+            },
+            {
+              "number": 5,
+              "name": "This That",
+              "durationMs": 190706
+            },
+            {
+              "number": 6,
+              "name": "Repair",
+              "durationMs": 222746
+            },
+            {
+              "number": 7,
+              "name": "Just Friends",
+              "durationMs": 240693
+            },
+            {
+              "number": 8,
+              "name": "Warmest Shade Of Blue",
+              "durationMs": 173693
+            },
+            {
+              "number": 9,
+              "name": "Timeless",
+              "durationMs": 220080
+            },
+            {
+              "number": 10,
+              "name": "Nothing Compares",
+              "durationMs": 189213
+            },
+            {
+              "number": 11,
+              "name": "Supernova",
+              "durationMs": 171813
+            },
+            {
+              "number": 12,
+              "name": "Legendary Love",
+              "durationMs": 255386
+            },
+            {
+              "number": 13,
+              "name": "Greatest Of All Time",
+              "durationMs": 261120
+            }
+          ],
+          "palette": {
+            "dominant": "#603b2b",
+            "accent": "#ad8150",
+            "muted": "#d5bea4"
+          }
+        }
+      ]
+    }
+  ]
+}

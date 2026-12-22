@@ -1,0 +1,43 @@
+{
+  "year": 2027,
+  "months": [
+    {
+      "month": 1,
+      "label": "Enero",
+      "entries": [
+        {
+          "spotifyAlbumId": "5vkqYmiPBYLaalcmjujWxK",
+          "featured": true,
+          "review": "El disco perfecto para arrancar el año despacio: íntimo, cálido y lleno de capas que siempre revelan un detalle nuevo con audífonos.",
+          "favoriteTrack": "Weird Fishes/ Arpeggi"
+        },
+        {
+          "spotifyAlbumId": "2rIdWbXPjcq8K7BCccBhhC",
+          "featured": false,
+          "review": "Un viaje electrónico y melódico que suena como entrar a un cuarto azul a las dos de la mañana. Imposible poner solo un tema.",
+          "favoriteTrack": "Puente"
+        },
+        {
+          "spotifyAlbumId": "3mH6qwIy9crq0I9YQbOuDf",
+          "featured": false,
+          "review": "Nostalgia minimalista que se siente más como un diario personal que como un álbum tradicional. Me acompañó en cada caminata de enero.",
+          "favoriteTrack": "Nights"
+        },
+        {
+          "spotifyAlbumId": "4m2880jivSbbyEGAKfITCa",
+          "featured": false,
+          "review": "Producción analógica impecable para levantar el ánimo. Puro groove cinematográfico sin un segundo de relleno.",
+          "favoriteTrack": "Touch"
+        }
+      ]
+    },
+    {
+      "month": 2,
+      "label": "Febrero",
+      "spotifyPlaylistId": "1XPnvBlWvtSfLX0e27h6Pv",
+      "reviews": {
+        "1vhEG3tznbXm0Gi8nvCr2k": "Importado automático desde tu playlist Febrero 2027. Edita esta reseña en data/curation.json cuando quieras."
+      }
+    }
+  ]
+}
