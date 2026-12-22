@@ -1,16 +1,25 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { useCallback, useRef, useState } from "react";
-import { AlbumDetailModal } from "@/components/AlbumDetailModal";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { MonthTimeline } from "@/components/MonthTimeline";
 import { SonicBarsStage } from "@/components/SonicBarsStage";
-import { YearRecapView } from "@/components/YearRecapView";
 import type {
   CatalogSnapshot,
   HydratedAlbum,
   MonthNumber,
 } from "@/types/music";
+
+const YearRecapView = dynamic(
+  () => import("@/components/YearRecapView").then((m) => m.YearRecapView),
+);
+const AlbumDetailModal = dynamic(
+  () => import("@/components/AlbumDetailModal").then((m) => m.AlbumDetailModal),
+);
+const InfoModal = dynamic(
+  () => import("@/components/InfoModal").then((m) => m.InfoModal),
+);
 
 type ActiveView = "timeline" | "recap";
 
@@ -29,9 +38,25 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
     album: HydratedAlbum;
     monthLabel: string;
   } | null>(null);
+  const [infoOpen, setInfoOpen] = useState(false);
 
   const activeMonth =
     catalog.months.find((m) => m.month === activeMonthNumber) ?? defaultMonth;
+
+  const totalCatalogAlbums = useMemo(
+    () =>
+      catalog.months.reduce((sum, month) => sum + month.albums.length, 0),
+    [catalog.months],
+  );
+
+  const handleSelectMonth = useCallback((month: MonthNumber) => {
+    setActiveMonthNumber(month);
+    setHoveredAlbum(null);
+    setSelectedState(null);
+  }, []);
+
+  const handleCloseAlbum = useCallback(() => setSelectedState(null), []);
+  const handleCloseInfo = useCallback(() => setInfoOpen(false), []);
 
   const featuredAlbum =
     activeMonth.albums.find((album) => album.featured) ?? activeMonth.albums[0];
@@ -44,7 +69,7 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
 
   const handleWheel = useCallback(
     (event: React.WheelEvent<HTMLDivElement>) => {
-      if (activeView !== "timeline" || selectedState) return;
+      if (activeView !== "timeline" || selectedState || infoOpen) return;
       if (catalog.months.length < 2) return;
       if (Math.abs(event.deltaY) < 20) return;
 
@@ -64,7 +89,7 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
       setActiveMonthNumber(catalog.months[nextIndex].month);
       setHoveredAlbum(null);
     },
-    [activeView, selectedState, catalog.months, activeMonth.month],
+    [activeView, selectedState, infoOpen, catalog.months, activeMonth.month],
   );
 
   return (
@@ -73,8 +98,8 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
         onWheel={handleWheel}
         className={
           activeView === "timeline"
-            ? "relative min-h-screen px-5 py-5 sm:px-8 lg:h-dvh lg:min-h-0 lg:overflow-hidden lg:px-12 lg:py-6"
-            : "relative min-h-screen px-5 py-5 sm:px-8 lg:px-12 lg:py-6"
+            ? "relative min-h-screen px-6 py-6 sm:px-8 lg:h-dvh lg:min-h-0 lg:overflow-hidden lg:px-12 lg:py-6"
+            : "relative min-h-screen px-6 py-6 sm:px-8 lg:px-12 lg:py-6"
         }
         style={
           {
@@ -84,43 +109,49 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
           } as React.CSSProperties
         }
       >
-        {/* Halo ambiental sutil sobre negro puro */}
+        {/* Surcos concéntricos sutiles de vinilo negro mate a contraluz */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 transition-all duration-700 ease-out"
+          className="pointer-events-none fixed inset-0 -z-10"
           style={{
-            background: `radial-gradient(55% 42% at 50% 50%, ${paletteSource.palette.accent}1f 0%, ${paletteSource.palette.dominant}12 45%, transparent 78%)`,
+            backgroundImage: [
+              "repeating-radial-gradient(circle at 50% 52%, rgba(255, 255, 255, 0.045) 0px, rgba(255, 255, 255, 0.045) 1px, transparent 1px, transparent 10px)",
+              "conic-gradient(from 35deg at 50% 52%, transparent 0deg, rgba(255, 255, 255, 0.03) 42deg, transparent 90deg, transparent 180deg, rgba(255, 255, 255, 0.025) 222deg, transparent 270deg)",
+            ].join(", "),
+            maskImage:
+              "radial-gradient(circle at 50% 52%, transparent 0%, transparent 7%, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.6) 52%, transparent 80%)",
+            WebkitMaskImage:
+              "radial-gradient(circle at 50% 52%, transparent 0%, transparent 7%, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.6) 52%, transparent 80%)",
           }}
         />
 
         <div
           className={
             activeView === "timeline"
-              ? "mx-auto flex min-h-[calc(100dvh-2.5rem)] w-full max-w-7xl flex-col justify-between gap-4 lg:h-full lg:min-h-0"
-              : "mx-auto flex min-h-[calc(100dvh-2.5rem)] w-full max-w-7xl flex-col justify-between gap-6"
+              ? "mx-auto flex min-h-[calc(100dvh-3rem)] w-full max-w-7xl flex-col justify-between gap-4 lg:h-full lg:min-h-0"
+              : "mx-auto flex min-h-[calc(100dvh-3rem)] w-full max-w-7xl flex-col justify-between gap-6"
           }
         >
-          {/* HUD superior minimalista inspirado en consola/grabadora */}
-          <header className="flex shrink-0 flex-col gap-3">
+          {/* Encabezado minimalista */}
+          <header className="flex shrink-0 flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <h1 className="font-mono text-xs uppercase tracking-[0.26em] text-zinc-200">
-                  DISCOS {catalog.year}
+                <h1
+                  translate="no"
+                  className="font-mono text-xs font-medium tracking-wide text-zinc-100"
+                >
+                  Sound of Muzak · {catalog.year}
                 </h1>
-                <span className="hidden h-3 w-px bg-white/15 sm:inline-block" />
-                <span className="hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 sm:inline-flex">
-                  <motion.span
+                <span className="hidden h-3 w-px bg-white/10 sm:inline-block" />
+                <span className="hidden items-center gap-2 font-mono text-xs tabular-nums text-zinc-400 sm:inline-flex">
+                  <span
                     aria-hidden="true"
                     className="h-2 w-2 rounded-full"
-                    animate={{ opacity: [1, 0.25, 1] }}
-                    transition={{
-                      duration: 1.6,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
                     style={{ backgroundColor: paletteSource.palette.accent }}
                   />
-                  {activeMonth.label} · {String(activeMonth.albums.length).padStart(2, "0")} discos
+                  {activeView === "timeline"
+                    ? `${activeMonth.label} · ${activeMonth.albums.length} discos`
+                    : `${catalog.months.length} sesiones · ${totalCatalogAlbums} discos`}
                 </span>
               </div>
 
@@ -128,7 +159,7 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
               <div
                 role="tablist"
                 aria-label="Cambiar vista"
-                className="inline-flex items-center rounded-full border border-white/10 bg-white/5 p-1 font-mono text-[11px] uppercase tracking-[0.14em]"
+                className="inline-flex items-center rounded-xl border border-white/10 bg-white/[0.04] p-1 font-mono text-xs"
               >
                 <button
                   type="button"
@@ -137,11 +168,11 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
                   onClick={() => setActiveView("timeline")}
                   className={
                     activeView === "timeline"
-                      ? "cursor-pointer rounded-full bg-white text-black px-3.5 py-1.5 font-semibold transition"
-                      : "cursor-pointer rounded-full px-3.5 py-1.5 text-zinc-400 transition hover:text-white"
+                      ? "cursor-pointer rounded-lg bg-zinc-100 px-3 py-1.5 font-medium text-zinc-950 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      : "cursor-pointer rounded-lg px-3 py-1.5 text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   }
                 >
-                  Barras
+                  Sesión
                 </button>
                 <button
                   type="button"
@@ -153,11 +184,11 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
                   }}
                   className={
                     activeView === "recap"
-                      ? "cursor-pointer rounded-full bg-white text-black px-3.5 py-1.5 font-semibold transition"
-                      : "cursor-pointer rounded-full px-3.5 py-1.5 text-zinc-400 transition hover:text-white"
+                      ? "cursor-pointer rounded-lg bg-zinc-100 px-3 py-1.5 font-medium text-zinc-950 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      : "cursor-pointer rounded-lg px-3 py-1.5 text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   }
                 >
-                  Mi {catalog.year}
+                  Archivo
                 </button>
               </div>
             </div>
@@ -167,11 +198,7 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
                 year={catalog.year}
                 months={catalog.months}
                 activeMonthNumber={activeMonth.month}
-                onSelectMonth={(month) => {
-                  setActiveMonthNumber(month);
-                  setHoveredAlbum(null);
-                  setSelectedState(null);
-                }}
+                onSelectMonth={handleSelectMonth}
               />
             )}
           </header>
@@ -207,21 +234,34 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
             )}
           </AnimatePresence>
 
-          <footer className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-600">
-            <span>Archivo sonoro · {catalog.year}</span>
-            <span>
-              {activeView === "timeline" && catalog.months.length > 1
-                ? "Rueda del ratón: cambiar de mes"
-                : "Spotify API + Framer Motion"}
-            </span>
+          <footer className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-3 font-mono text-xs text-zinc-500">
+            <div className="flex items-center gap-3">
+              <span translate="no">Sound of Muzak · Gian Spinali</span>
+              <span aria-hidden="true" className="text-zinc-700">
+                /
+              </span>
+              <button
+                type="button"
+                onClick={() => setInfoOpen(true)}
+                className="cursor-pointer text-zinc-300 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                Info
+              </button>
+            </div>
+            {activeView === "timeline" && catalog.months.length > 1 && (
+              <span>Rueda del ratón: cambiar de mes</span>
+            )}
           </footer>
         </div>
 
         <AlbumDetailModal
           album={selectedState?.album ?? null}
           monthLabel={selectedState?.monthLabel ?? activeMonth.label}
-          onClose={() => setSelectedState(null)}
+          year={catalog.year}
+          onClose={handleCloseAlbum}
         />
+
+        <InfoModal open={infoOpen} onClose={handleCloseInfo} />
       </div>
     </MotionConfig>
   );

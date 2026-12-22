@@ -169,6 +169,28 @@ async function extractPalette(coverUrl) {
 }
 
 /**
+ * 3b) Busca la URL directa del álbum en Apple Music / iTunes (API pública, sin clave).
+ */
+async function fetchAppleMusicUrl(title, artist) {
+  const query = encodeURIComponent(`${title} ${artist}`);
+  try {
+    const response = await fetch(
+      `https://itunes.apple.com/search?term=${query}&entity=album&limit=3`,
+    );
+    if (!response.ok) return undefined;
+    const data = await response.json();
+    const match = (data.results ?? []).find((item) => item.collectionViewUrl);
+    if (!match?.collectionViewUrl) return undefined;
+    return String(match.collectionViewUrl).replace(
+      "https://music.apple.com/",
+      "https://music.apple.com/",
+    );
+  } catch {
+    return undefined;
+  }
+}
+
+/**
  * 4) Flujo principal.
  */
 async function main() {
@@ -234,7 +256,10 @@ async function main() {
       }
 
       console.log(`  · Extrayendo paleta de "${spotifyAlbum.name}"...`);
-      const palette = await extractPalette(coverUrl);
+      const [palette, appleMusicUrl] = await Promise.all([
+        extractPalette(coverUrl),
+        fetchAppleMusicUrl(spotifyAlbum.name, artist),
+      ]);
 
       albums.push({
         spotifyAlbumId: entry.spotifyAlbumId,
@@ -248,6 +273,7 @@ async function main() {
         spotifyUrl:
           spotifyAlbum.external_urls?.spotify ??
           `https://open.spotify.com/album/${entry.spotifyAlbumId}`,
+        ...(appleMusicUrl ? { appleMusicUrl } : {}),
         totalTracks: spotifyAlbum.total_tracks ?? tracks.length,
         tracks,
         palette,

@@ -4,39 +4,15 @@
     {
       "month": 1,
       "label": "Enero",
-      "entries": [
-        {
-          "spotifyAlbumId": "5vkqYmiPBYLaalcmjujWxK",
-          "featured": true,
-          "review": "El disco perfecto para arrancar el año despacio: íntimo, cálido y lleno de capas que siempre revelan un detalle nuevo con audífonos.",
-          "favoriteTrack": "Weird Fishes/ Arpeggi"
-        },
-        {
-          "spotifyAlbumId": "2rIdWbXPjcq8K7BCccBhhC",
-          "featured": false,
-          "review": "Un viaje electrónico y melódico que suena como entrar a un cuarto azul a las dos de la mañana. Imposible poner solo un tema.",
-          "favoriteTrack": "Puente"
-        },
-        {
-          "spotifyAlbumId": "3mH6qwIy9crq0I9YQbOuDf",
-          "featured": false,
-          "review": "Nostalgia minimalista que se siente más como un diario personal que como un álbum tradicional. Me acompañó en cada caminata de enero.",
-          "favoriteTrack": "Nights"
-        },
-        {
-          "spotifyAlbumId": "4m2880jivSbbyEGAKfITCa",
-          "featured": false,
-          "review": "Producción analógica impecable para levantar el ánimo. Puro groove cinematográfico sin un segundo de relleno.",
-          "favoriteTrack": "Touch"
-        }
-      ]
-    },
-    {
-      "month": 2,
-      "label": "Febrero",
-      "spotifyPlaylistId": "1XPnvBlWvtSfLX0e27h6Pv",
+      "spotifyPlaylistId": "5d6ebzlNSaE5YCwyoqsA3Q",
+      "featuredAlbumId": "16tV8wTfqPyA6Cu5dwJJPc",
       "reviews": {
-        "1vhEG3tznbXm0Gi8nvCr2k": "Importado automático desde tu playlist Febrero 2027. Edita esta reseña en data/curation.json cuando quieras."
+        "16tV8wTfqPyA6Cu5dwJJPc": "Primer disco independiente de James Blake y se nota que le cayó bien soltar la disquera: amor en medio del caos sin ponerse cursi. El disco que sostuvo el mes.",
+        "3J8mi01ldw6yQef6XnNVEb": "Escrito en cuartos de hotel y perfecto para encerrarte de noche con la luz bajita. Cero apuro, puro mood chill y ese sample de '93 'Til Infinity en pacifico que termina de convencerte.",
+        "74ExA1UleSA3kSC0TyNObv": "¿MJ en 2026? Casi: Snoh se trajo a Nile Rodgers y Babyface para convertir un despecho en puro R&B ochentero sin pena. Supernova es oro puro.",
+        "1vhEG3tznbXm0Gi8nvCr2k": "México siempre te deja algo bueno: disco-funk pegajoso, cero pretensión y ganas de salir de noche. Be My Lover se te queda pegada todo el mes.",
+        "513jv6L44NNDZQGSaPNg7S": "Ruido británico con el corazón roto: Nia Archives cruza breaks veloces con esa energía sucia a lo Sleigh Bells. Danger te despierta sí o sí.",
+        "6tNAnVG8xrmMbINuWutrNy": "El disco oficial de \"la vida es bella\": cinco australianos haciendo nu-disco con escuela de Daft Punk y cero estrés en el cuerpo. Pones Lightenup y se te acomoda el día solo."
       }
     }
   ]

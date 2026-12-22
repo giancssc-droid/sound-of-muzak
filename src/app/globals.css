@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
   --bg-base: #000000;
-  --surface: #0b0b0e;
+  --surface: #0c0c0e;
   --surface-elevated: #141418;
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --text-primary: #f4f4f5;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-primary: #f4f4f2;
   --text-muted: #9a9aa6;
 
   /* Variables dinámicas: en Fase 2 cambiarán según la portada activa */
@@ -28,4 +29,9 @@
 body {
   background-color: var(--bg-base);
   color: var(--text-primary);
+}
+
+button,
+a {
+  touch-action: manipulation;
 }

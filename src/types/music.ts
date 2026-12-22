@@ -43,6 +43,7 @@ export interface HydratedAlbum extends CuratedAlbumEntry {
   releaseYear: number;
   coverUrl: string;
   spotifyUrl: string;
+  appleMusicUrl?: string;
   totalTracks: number;
   tracks: HydratedTrack[];
   palette: AlbumPalette;
