@@ -13,6 +13,17 @@ interface YearRecapViewProps {
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+/**
+ * Columnas en escritorio adaptadas a la cantidad de discos de cada sesión
+ * (3, 4, 5 o 6 entran siempre en una sola fila sin dejar portadas huérfanas).
+ */
+function getDesktopGridCols(count: number): string {
+  if (count <= 3) return "lg:grid-cols-3";
+  if (count === 4) return "lg:grid-cols-4";
+  if (count === 5) return "lg:grid-cols-5";
+  return "lg:grid-cols-6";
+}
+
 export function YearRecapView({ catalog, onSelectAlbum }: YearRecapViewProps) {
   const stats = useMemo(() => computeYearRecap(catalog), [catalog]);
 
@@ -45,14 +56,9 @@ export function YearRecapView({ catalog, onSelectAlbum }: YearRecapViewProps) {
     >
       {/* Cabecera editorial + ficha técnica compacta */}
       <div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex flex-col gap-2">
-          <p className="font-mono text-xs text-zinc-500">
-            Archivo del selector
-          </p>
-          <h2 className="text-balance font-serif text-5xl leading-[0.95] tracking-tight text-zinc-100 sm:text-6xl">
-            Archivo <span className="text-zinc-400">{catalog.year}</span>
-          </h2>
-        </div>
+        <h2 className="text-balance font-serif text-5xl leading-[0.95] tracking-tight text-zinc-100 sm:text-6xl">
+          Archivo <span className="text-zinc-400">{catalog.year}</span>
+        </h2>
 
         <dl className="grid grid-cols-2 divide-y divide-white/10 overflow-hidden rounded-xl border border-white/10 bg-[var(--surface)]/85 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
           <SpecCell label="Discos" value={String(stats.totalAlbums)} />
@@ -97,7 +103,9 @@ export function YearRecapView({ catalog, onSelectAlbum }: YearRecapViewProps) {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+              <div
+                className={`grid grid-cols-2 gap-4 sm:grid-cols-3 ${getDesktopGridCols(month.albums.length)}`}
+              >
                 {month.albums.map((album) => (
                   <button
                     key={`archive-${month.month}-${album.spotifyAlbumId}`}
