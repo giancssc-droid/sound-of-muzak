@@ -70,8 +70,8 @@ export function SonicBarsStage({
       aria-label={`Discos de ${monthLabel} como barras sonoras`}
       className="relative flex min-h-0 w-full flex-1 flex-col justify-between gap-4"
     >
-      {/* Escenario principal: ocupa toda la altura libre de la pantalla */}
-      <div className="relative flex h-[432px] w-full items-center justify-center gap-3 overflow-hidden py-3 sm:gap-5 lg:h-auto lg:min-h-0 lg:flex-1 lg:gap-7">
+      {/* Escenario principal: carrusel táctil (3 completas + asomo en móvil), ecualizador en escritorio */}
+      <div className="no-scrollbar relative flex h-[356px] w-full snap-x snap-mandatory items-center justify-start gap-2.5 overflow-x-auto overflow-y-hidden py-2 sm:h-[432px] sm:justify-center sm:gap-5 sm:overflow-hidden sm:py-3 lg:h-auto lg:min-h-0 lg:flex-1 lg:gap-7">
         {albums.map((album, index) => {
           const isFocused = focusedId === album.spotifyAlbumId;
           const hasAnyFocus = focusedId !== null;
@@ -109,7 +109,7 @@ export function SonicBarsStage({
                   ease: EASE_OUT,
                 },
               }}
-              className="group relative flex h-full min-w-16 flex-1 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="group relative flex h-full w-[100px] shrink-0 snap-start cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto sm:min-w-16 sm:shrink sm:flex-1"
             >
               {/* Contenedor sereno en reposo, se abre a altura cómoda al enfocar */}
               <motion.div
@@ -179,7 +179,7 @@ export function SonicBarsStage({
                   />
 
                   {/* Número y badge superior */}
-                  <div className="relative z-10 flex w-full shrink-0 items-center justify-center gap-2 font-mono text-xs font-medium tabular-nums text-white/90">
+                  <div className="relative z-10 flex w-full shrink-0 items-center justify-center gap-2 font-mono text-[10px] font-medium tabular-nums text-white/90 sm:text-xs">
                     <span>{index + 1}</span>
                     {album.featured && isFocused && (
                       <span className="hidden rounded-md border border-white/25 bg-black/45 px-2 py-0.5 text-xs sm:inline">
@@ -223,7 +223,7 @@ export function SonicBarsStage({
                   ) : (
                     /* Vista compacta vertical cuando la barra está en reposo */
                     <span
-                      className="relative z-10 hidden min-h-0 max-h-full overflow-hidden text-ellipsis whitespace-nowrap font-mono text-xs tracking-wide text-white/90 sm:block"
+                      className="relative z-10 block min-h-0 max-h-full overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[10px] tracking-wide text-white/90 sm:text-xs"
                       style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
                     >
                       {album.title}
@@ -231,7 +231,7 @@ export function SonicBarsStage({
                   )}
 
                   {/* Pie de la barra */}
-                  <div className="relative z-10 shrink-0 font-mono text-xs tabular-nums text-white/80">
+                  <div className="relative z-10 shrink-0 font-mono text-[10px] tabular-nums text-white/80 sm:text-xs">
                     {isFocused ? (
                       <span className="rounded-lg bg-zinc-100 px-3 py-1 font-medium text-zinc-950">
                         Abrir ↗
@@ -248,8 +248,8 @@ export function SonicBarsStage({
       </div>
 
       {/* Pie informativo compacto para caber en una sola vista */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-3">
-        <h2 className="text-balance font-serif text-3xl font-normal leading-none tracking-tight text-zinc-100 sm:text-4xl">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3 sm:gap-4">
+        <h2 className="text-balance font-serif text-2xl font-normal leading-none tracking-tight text-zinc-100 sm:text-4xl">
           Contra la música <span className="text-zinc-400">de fondo</span>
         </h2>
 
@@ -262,7 +262,7 @@ export function SonicBarsStage({
               onClick={() => onSelect(album)}
               onMouseEnter={() => handleEnter(album)}
               onMouseLeave={handleLeave}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] tabular-nums text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1 font-mono text-[10px] tabular-nums text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-2.5 sm:text-[11px]"
             >
               <span
                 className="h-1.5 w-1.5 rounded-full"

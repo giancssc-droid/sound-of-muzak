@@ -96,7 +96,7 @@ export const MonthTimeline = memo(function MonthTimeline({
       aria-label={`Archivo del selector ${year}`}
       className="flex flex-col gap-2"
     >
-      <div className="flex items-center justify-between font-mono text-xs text-zinc-500">
+      <div className="flex items-center justify-between font-mono text-[11px] text-zinc-500 sm:text-xs">
         <span>Archivo del selector</span>
         <span className="tabular-nums">{months.length} / 12 sesiones</span>
       </div>
@@ -217,7 +217,7 @@ export const MonthTimeline = memo(function MonthTimeline({
                       aria-hidden="true"
                     />
                   </span>
-                  <span className="font-mono text-xs text-zinc-600">
+                  <span className="font-mono text-[9px] text-zinc-600 sm:text-xs">
                     {slot.short}
                   </span>
                 </button>
@@ -249,8 +249,8 @@ export const MonthTimeline = memo(function MonthTimeline({
                 <span
                   className={
                     isActive
-                      ? "font-mono text-xs font-medium text-zinc-100 transition-colors"
-                      : "font-mono text-xs text-zinc-400 transition-colors group-hover:text-zinc-100"
+                      ? "font-mono text-[9px] font-medium text-zinc-100 transition-colors sm:text-xs"
+                      : "font-mono text-[9px] text-zinc-400 transition-colors group-hover:text-zinc-100 sm:text-xs"
                   }
                 >
                   {slot.short}

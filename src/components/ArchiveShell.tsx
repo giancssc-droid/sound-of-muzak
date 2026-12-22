@@ -98,8 +98,8 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
         onWheel={handleWheel}
         className={
           activeView === "timeline"
-            ? "relative min-h-screen px-6 py-6 sm:px-8 lg:h-dvh lg:min-h-0 lg:overflow-hidden lg:px-12 lg:py-6"
-            : "relative min-h-screen px-6 py-6 sm:px-8 lg:px-12 lg:py-6"
+            ? "relative min-h-screen px-4 py-4 sm:px-8 sm:py-6 lg:h-dvh lg:min-h-0 lg:overflow-hidden lg:px-12 lg:py-6"
+            : "relative min-h-screen px-4 py-4 sm:px-8 sm:py-6 lg:px-12 lg:py-6"
         }
         style={
           {
@@ -135,10 +135,10 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
           {/* Encabezado minimalista */}
           <header className="flex shrink-0 flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3 sm:gap-4">
                 <h1
                   translate="no"
-                  className="font-mono text-xs font-medium tracking-wide text-zinc-100"
+                  className="font-mono text-[11px] font-medium tracking-wide text-zinc-100 sm:text-xs"
                 >
                   Sound of Muzak · {catalog.year}
                 </h1>
@@ -159,7 +159,7 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
               <div
                 role="tablist"
                 aria-label="Cambiar vista"
-                className="inline-flex items-center rounded-xl border border-white/10 bg-white/[0.04] p-1 font-mono text-xs"
+                className="inline-flex items-center rounded-xl border border-white/10 bg-white/[0.04] p-1 font-mono text-[11px] sm:text-xs"
               >
                 <button
                   type="button"
@@ -168,8 +168,8 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
                   onClick={() => setActiveView("timeline")}
                   className={
                     activeView === "timeline"
-                      ? "cursor-pointer rounded-lg bg-zinc-100 px-3 py-1.5 font-medium text-zinc-950 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                      : "cursor-pointer rounded-lg px-3 py-1.5 text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      ? "cursor-pointer rounded-lg bg-zinc-100 px-2.5 py-1 font-medium text-zinc-950 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:py-1.5"
+                      : "cursor-pointer rounded-lg px-2.5 py-1 text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:py-1.5"
                   }
                 >
                   Sesión
@@ -184,8 +184,8 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
                   }}
                   className={
                     activeView === "recap"
-                      ? "cursor-pointer rounded-lg bg-zinc-100 px-3 py-1.5 font-medium text-zinc-950 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                      : "cursor-pointer rounded-lg px-3 py-1.5 text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      ? "cursor-pointer rounded-lg bg-zinc-100 px-2.5 py-1 font-medium text-zinc-950 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:py-1.5"
+                      : "cursor-pointer rounded-lg px-2.5 py-1 text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:py-1.5"
                   }
                 >
                   Archivo
@@ -234,7 +234,7 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
             )}
           </AnimatePresence>
 
-          <footer className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-3 font-mono text-xs text-zinc-500">
+          <footer className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-3 font-mono text-[11px] text-zinc-500 sm:text-xs">
             <div className="flex items-center gap-3">
               <span translate="no">Sound of Muzak · Gian Spinali</span>
               <span aria-hidden="true" className="text-zinc-700">
