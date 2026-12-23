@@ -10,6 +10,7 @@ const cspDirectives = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' https://i.scdn.co data: blob:",
   "font-src 'self' data:",
+  "media-src 'self' https://audio-ssl.itunes.apple.com",
   "frame-src https://open.spotify.com",
   isProd ? "connect-src 'self'" : "connect-src 'self' ws: wss:",
   "object-src 'none'",

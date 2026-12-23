@@ -46,30 +46,47 @@ const WAV_BARS = Array.from({ length: WAV_BAR_COUNT }, (_, i) => {
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-/** Onda .wav base estática (hoisted fuera del componente para evitar recrear 88 nodos) */
+function WaveformSvg({
+  stroke,
+  opacity = 1,
+  scale,
+  baseStrokeWidth,
+}: {
+  stroke: string;
+  opacity?: number;
+  scale: number;
+  baseStrokeWidth: number;
+}) {
+  return (
+    <svg
+      viewBox="0 0 1000 28"
+      preserveAspectRatio="none"
+      className="h-full w-full"
+    >
+      {WAV_BARS.map((bar, idx) => (
+        <line
+          key={idx}
+          x1={bar.x}
+          x2={bar.x}
+          y1={14 - bar.height * scale}
+          y2={14 + bar.height * scale}
+          stroke={stroke}
+          strokeOpacity={opacity}
+          strokeWidth={bar.isMonthTick ? baseStrokeWidth + 0.4 : baseStrokeWidth}
+          strokeLinecap="round"
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** Onda .wav base estática */
 const STATIC_BG_WAVEFORM = (
-  <svg
-    viewBox="0 0 1000 28"
-    preserveAspectRatio="none"
-    className="h-full w-full"
-  >
-    {WAV_BARS.map((bar, idx) => (
-      <line
-        key={`bg-${idx}`}
-        x1={bar.x}
-        x2={bar.x}
-        y1={14 - bar.height * 0.28}
-        y2={14 + bar.height * 0.28}
-        stroke={
-          bar.isMonthTick
-            ? "rgba(255,255,255,0.28)"
-            : "rgba(255,255,255,0.14)"
-        }
-        strokeWidth={bar.isMonthTick ? "2.6" : "2.2"}
-        strokeLinecap="round"
-      />
-    ))}
-  </svg>
+  <WaveformSvg
+    stroke="rgba(255,255,255,0.18)"
+    scale={0.28}
+    baseStrokeWidth={2.2}
+  />
 );
 
 interface MonthTimelineProps {
@@ -131,25 +148,12 @@ export const MonthTimeline = memo(function MonthTimeline({
                 clipPath: `inset(0 ${((1 - publishedProgress) * 100).toFixed(4)}% 0 0)`,
               }}
             >
-              <svg
-                viewBox="0 0 1000 28"
-                preserveAspectRatio="none"
-                className="h-full w-full"
-              >
-                {WAV_BARS.map((bar, idx) => (
-                  <line
-                    key={`pub-${idx}`}
-                    x1={bar.x}
-                    x2={bar.x}
-                    y1={14 - bar.height * 0.45}
-                    y2={14 + bar.height * 0.45}
-                    stroke={activeAccent}
-                    strokeOpacity="0.3"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                  />
-                ))}
-              </svg>
+              <WaveformSvg
+                stroke={activeAccent}
+                opacity={0.3}
+                scale={0.45}
+                baseStrokeWidth={2.2}
+              />
             </div>
           )}
 
@@ -162,25 +166,12 @@ export const MonthTimeline = memo(function MonthTimeline({
             }}
             transition={{ duration: 0.35, ease: EASE_OUT }}
           >
-            <svg
-              viewBox="0 0 1000 28"
-              preserveAspectRatio="none"
-              className="h-full w-full"
-            >
-              {WAV_BARS.map((bar, idx) => (
-                <line
-                  key={`act-${idx}`}
-                  x1={bar.x}
-                  x2={bar.x}
-                  y1={14 - bar.height * 0.5}
-                  y2={14 + bar.height * 0.5}
-                  stroke={activeAccent}
-                  strokeOpacity="0.9"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                />
-              ))}
-            </svg>
+            <WaveformSvg
+              stroke={activeAccent}
+              opacity={0.9}
+              scale={0.5}
+              baseStrokeWidth={2.4}
+            />
           </motion.div>
 
           {/* Cabezal / Playhead desplazado por transform (GPU) */}
@@ -227,7 +218,7 @@ export const MonthTimeline = memo(function MonthTimeline({
                       aria-hidden="true"
                     />
                   </span>
-                  <span className="font-mono text-[9px] text-zinc-600 sm:text-xs">
+                  <span className="font-mono text-[10px] text-zinc-600 sm:text-xs">
                     {slot.short}
                   </span>
                 </button>
@@ -259,8 +250,8 @@ export const MonthTimeline = memo(function MonthTimeline({
                 <span
                   className={
                     isActive
-                      ? "font-mono text-[9px] font-medium text-zinc-100 transition-colors sm:text-xs"
-                      : "font-mono text-[9px] text-zinc-400 transition-colors group-hover:text-zinc-100 sm:text-xs"
+                      ? "font-mono text-[10px] font-medium text-zinc-100 transition-colors sm:text-xs"
+                      : "font-mono text-[10px] text-zinc-400 transition-colors group-hover:text-zinc-100 sm:text-xs"
                   }
                 >
                   {slot.short}

@@ -44,3 +44,51 @@ a {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+@keyframes brand-breath {
+  0%,
+  100% {
+    transform: scale(0.97);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes brand-ring {
+  0%,
+  100% {
+    opacity: 0.34;
+  }
+  50% {
+    opacity: 0.96;
+  }
+}
+
+@keyframes brand-cross {
+  0%,
+  100% {
+    transform: scale(1.03, 0.97);
+    opacity: 0.68;
+  }
+  50% {
+    transform: scale(0.97, 1.03);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-breath {
+    transform-origin: center;
+    animation: brand-breath 4.8s ease-in-out infinite;
+  }
+  .brand-ring {
+    animation: brand-ring 4.2s ease-in-out infinite;
+  }
+  .brand-cross {
+    transform-origin: center;
+    animation: brand-cross 5.2s ease-in-out infinite;
+  }
+}

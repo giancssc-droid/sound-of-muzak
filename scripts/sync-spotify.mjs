@@ -191,6 +191,28 @@ async function fetchAppleMusicUrl(title, artist) {
 }
 
 /**
+ * 3c) Busca un preview de 30s del track clave en iTunes Search API (pública, sin clave).
+ */
+async function fetchTrackPreviewUrl(trackName, artist) {
+  const query = encodeURIComponent(`${trackName} ${artist}`);
+  try {
+    const response = await fetch(
+      `https://itunes.apple.com/search?term=${query}&entity=song&limit=5`,
+    );
+    if (!response.ok) return undefined;
+    const data = await response.json();
+    const target = trackName.trim().toLowerCase();
+    const results = (data.results ?? []).filter((item) => item.previewUrl);
+    const exact = results.find(
+      (item) => String(item.trackName ?? "").trim().toLowerCase() === target,
+    );
+    return (exact ?? results[0])?.previewUrl;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
  * 4) Flujo principal.
  */
 async function main() {
@@ -256,9 +278,10 @@ async function main() {
       }
 
       console.log(`  · Extrayendo paleta de "${spotifyAlbum.name}"...`);
-      const [palette, appleMusicUrl] = await Promise.all([
+      const [palette, appleMusicUrl, previewUrl] = await Promise.all([
         extractPalette(coverUrl),
         fetchAppleMusicUrl(spotifyAlbum.name, artist),
+        fetchTrackPreviewUrl(entry.favoriteTrack, artist),
       ]);
 
       albums.push({
@@ -274,6 +297,7 @@ async function main() {
           spotifyAlbum.external_urls?.spotify ??
           `https://open.spotify.com/album/${entry.spotifyAlbumId}`,
         ...(appleMusicUrl ? { appleMusicUrl } : {}),
+        ...(previewUrl ? { previewUrl } : {}),
         totalTracks: spotifyAlbum.total_tracks ?? tracks.length,
         tracks,
         palette,

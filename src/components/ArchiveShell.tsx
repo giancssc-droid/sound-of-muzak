@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MonthTimeline } from "@/components/MonthTimeline";
 import { SonicBarsStage } from "@/components/SonicBarsStage";
 import type {
@@ -39,6 +39,9 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
     monthLabel: string;
   } | null>(null);
   const [infoOpen, setInfoOpen] = useState(false);
+  const [previewSound, setPreviewSound] = useState(false);
+  const previewAudioRef = useRef<HTMLAudioElement | null>(null);
+  const previewTimerRef = useRef<number | null>(null);
 
   const activeMonth =
     catalog.months.find((m) => m.month === activeMonthNumber) ?? defaultMonth;
@@ -63,6 +66,41 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
 
   const paletteSource =
     selectedState?.album ?? hoveredAlbum ?? featuredAlbum;
+
+  // Preview de 30s al hacer hover en una barra (solo si el usuario activó "Preview: ON")
+  useEffect(() => {
+    const audio = previewAudioRef.current;
+    if (previewTimerRef.current !== null) {
+      window.clearTimeout(previewTimerRef.current);
+      previewTimerRef.current = null;
+    }
+
+    const url =
+      previewSound && activeView === "timeline" && !selectedState && !infoOpen
+        ? hoveredAlbum?.previewUrl
+        : undefined;
+
+    if (!audio) return;
+
+    if (!url) {
+      audio.pause();
+      return;
+    }
+
+    previewTimerRef.current = window.setTimeout(() => {
+      if (audio.src !== url) audio.src = url;
+      audio.currentTime = 0;
+      audio.volume = 0.32;
+      audio.play().catch(() => {});
+    }, 150);
+
+    return () => {
+      if (previewTimerRef.current !== null) {
+        window.clearTimeout(previewTimerRef.current);
+        previewTimerRef.current = null;
+      }
+    };
+  }, [previewSound, activeView, selectedState, infoOpen, hoveredAlbum]);
 
   // Cooldown para que la rueda o trackpad no salte varios meses de golpe
   const lastWheelAtRef = useRef<number>(0);
@@ -109,19 +147,17 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
           } as React.CSSProperties
         }
       >
-        {/* Surcos concéntricos sutiles de vinilo negro mate a contraluz */}
+        {/* Surcos concéntricos sutiles de vinilo negro mate */}
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 -z-10"
           style={{
-            backgroundImage: [
-              "repeating-radial-gradient(circle at 50% 52%, rgba(255, 255, 255, 0.045) 0px, rgba(255, 255, 255, 0.045) 1px, transparent 1px, transparent 10px)",
-              "conic-gradient(from 35deg at 50% 52%, transparent 0deg, rgba(255, 255, 255, 0.03) 42deg, transparent 90deg, transparent 180deg, rgba(255, 255, 255, 0.025) 222deg, transparent 270deg)",
-            ].join(", "),
+            backgroundImage:
+              "repeating-radial-gradient(circle at 50% 52%, rgba(255, 255, 255, 0.032) 0px, rgba(255, 255, 255, 0.032) 1px, transparent 1px, transparent 12px)",
             maskImage:
-              "radial-gradient(circle at 50% 52%, transparent 0%, transparent 7%, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.6) 52%, transparent 80%)",
+              "radial-gradient(circle at 50% 52%, transparent 0%, transparent 10%, rgba(0, 0, 0, 0.75) 26%, transparent 76%)",
             WebkitMaskImage:
-              "radial-gradient(circle at 50% 52%, transparent 0%, transparent 7%, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.6) 52%, transparent 80%)",
+              "radial-gradient(circle at 50% 52%, transparent 0%, transparent 10%, rgba(0, 0, 0, 0.75) 26%, transparent 76%)",
           }}
         />
 
@@ -155,41 +191,92 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
                 </span>
               </div>
 
-              {/* Selector de vista */}
-              <div
-                role="tablist"
-                aria-label="Cambiar vista"
-                className="inline-flex items-center rounded-xl border border-white/10 bg-white/[0.04] p-1 font-mono text-[11px] sm:text-xs"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeView === "timeline"}
-                  onClick={() => setActiveView("timeline")}
-                  className={
-                    activeView === "timeline"
-                      ? "cursor-pointer rounded-lg bg-zinc-100 px-2.5 py-1 font-medium text-zinc-950 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:py-1.5"
-                      : "cursor-pointer rounded-lg px-2.5 py-1 text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:py-1.5"
-                  }
+              {/* Controles: Audio preview + Selector de vista */}
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                {activeView === "timeline" && (
+                  <button
+                    type="button"
+                    aria-pressed={previewSound}
+                    onClick={() => setPreviewSound((prev) => !prev)}
+                    title={
+                      previewSound
+                        ? "Silenciar preview al pasar el ratón"
+                        : "Activar preview de 30s al pasar el ratón"
+                    }
+                    className={
+                      previewSound
+                        ? "inline-flex cursor-pointer items-center gap-2 rounded-xl border bg-white/[0.08] px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:py-2 sm:text-xs"
+                        : "inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] text-zinc-200 transition-colors hover:border-white/30 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:py-2 sm:text-xs"
+                    }
+                    style={
+                      previewSound
+                        ? { borderColor: `${paletteSource.palette.accent}99` }
+                        : undefined
+                    }
+                  >
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke={previewSound ? paletteSource.palette.accent : "currentColor"}
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                      {previewSound ? (
+                        <>
+                          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                        </>
+                      ) : (
+                        <>
+                          <line x1="22" y1="9" x2="16" y2="15" />
+                          <line x1="16" y1="9" x2="22" y2="15" />
+                        </>
+                      )}
+                    </svg>
+                    <span>{previewSound ? "Audio ON" : "Activar audio"}</span>
+                  </button>
+                )}
+
+                <div
+                  role="tablist"
+                  aria-label="Cambiar vista"
+                  className="inline-flex items-center rounded-xl border border-white/10 bg-white/[0.04] p-1 font-mono text-[11px] sm:text-xs"
                 >
-                  Sesión
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeView === "recap"}
-                  onClick={() => {
-                    setActiveView("recap");
-                    setHoveredAlbum(null);
-                  }}
-                  className={
-                    activeView === "recap"
-                      ? "cursor-pointer rounded-lg bg-zinc-100 px-2.5 py-1 font-medium text-zinc-950 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:py-1.5"
-                      : "cursor-pointer rounded-lg px-2.5 py-1 text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:py-1.5"
-                  }
-                >
-                  Archivo
-                </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeView === "timeline"}
+                    onClick={() => setActiveView("timeline")}
+                    className={
+                      activeView === "timeline"
+                        ? "cursor-pointer rounded-lg bg-zinc-100 px-2.5 py-1 font-medium text-zinc-950 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:py-1.5"
+                        : "cursor-pointer rounded-lg px-2.5 py-1 text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:py-1.5"
+                    }
+                  >
+                    Sesión
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeView === "recap"}
+                    onClick={() => {
+                      setActiveView("recap");
+                      setHoveredAlbum(null);
+                    }}
+                    className={
+                      activeView === "recap"
+                        ? "cursor-pointer rounded-lg bg-zinc-100 px-2.5 py-1 font-medium text-zinc-950 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:py-1.5"
+                        : "cursor-pointer rounded-lg px-2.5 py-1 text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:py-1.5"
+                    }
+                  >
+                    Archivo
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -260,6 +347,8 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
           year={catalog.year}
           onClose={handleCloseAlbum}
         />
+
+        <audio ref={previewAudioRef} preload="none" />
 
         <InfoModal open={infoOpen} onClose={handleCloseInfo} />
       </div>

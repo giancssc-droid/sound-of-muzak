@@ -35,14 +35,11 @@ function getHeightForDuration(minutes: number): number {
 }
 
 /**
- * Capas "fantasma" (eco vertical) que se desplazan detrás de la barra
- * central para recrear la estela sonora de la referencia.
+ * Dos capas sutiles de eco vertical detrás de la barra principal.
  */
 const ECHO_LAYERS = [
-  { scaleY: 1.46, opacity: 0.14 },
-  { scaleY: 1.32, opacity: 0.24 },
-  { scaleY: 1.19, opacity: 0.36 },
-  { scaleY: 1.09, opacity: 0.52 },
+  { scaleY: 1.24, opacity: 0.18 },
+  { scaleY: 1.1, opacity: 0.34 },
 ];
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -179,7 +176,7 @@ export function SonicBarsStage({
                   />
 
                   {/* Número y badge superior */}
-                  <div className="relative z-10 flex w-full shrink-0 items-center justify-center gap-2 font-mono text-[10px] font-medium tabular-nums text-white/90 sm:text-xs">
+                  <div className="relative z-10 flex w-full shrink-0 items-center justify-center gap-2 font-mono text-[11px] font-medium tabular-nums text-white/90 sm:text-xs">
                     <span>{index + 1}</span>
                     {album.featured && isFocused && (
                       <span className="hidden rounded-md border border-white/25 bg-black/45 px-2 py-0.5 text-xs sm:inline">
@@ -223,7 +220,7 @@ export function SonicBarsStage({
                   ) : (
                     /* Vista compacta vertical cuando la barra está en reposo */
                     <span
-                      className="relative z-10 block min-h-0 max-h-full overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[10px] tracking-wide text-white/90 sm:text-xs"
+                      className="relative z-10 block min-h-0 max-h-full overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[11px] tracking-wide text-white/90 sm:text-xs"
                       style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
                     >
                       {album.title}
@@ -231,7 +228,7 @@ export function SonicBarsStage({
                   )}
 
                   {/* Pie de la barra */}
-                  <div className="relative z-10 shrink-0 font-mono text-[10px] tabular-nums text-white/80 sm:text-xs">
+                  <div className="relative z-10 shrink-0 font-mono text-[11px] tabular-nums text-white/80 sm:text-xs">
                     {isFocused ? (
                       <span className="rounded-lg bg-zinc-100 px-3 py-1 font-medium text-zinc-950">
                         Abrir ↗
@@ -253,22 +250,15 @@ export function SonicBarsStage({
           Contra la música <span className="text-zinc-400">de fondo</span>
         </h2>
 
-        {/* Lista rápida accesible */}
-        <div className="flex flex-wrap gap-1.5">
+        {/* Lista rápida accesible solo en móvil */}
+        <div className="flex flex-wrap gap-1.5 sm:hidden">
           {albums.map((album, index) => (
             <button
               key={`chip-${album.spotifyAlbumId}`}
               type="button"
               onClick={() => onSelect(album)}
-              onMouseEnter={() => handleEnter(album)}
-              onMouseLeave={handleLeave}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1 font-mono text-[10px] tabular-nums text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-2.5 sm:text-[11px]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] tabular-nums text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span
-                className="h-1.5 w-1.5 rounded-full"
-                style={{ backgroundColor: album.palette.accent }}
-                aria-hidden="true"
-              />
               <span>
                 {index + 1} · {album.title}
               </span>
