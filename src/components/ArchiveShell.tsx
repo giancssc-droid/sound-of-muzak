@@ -343,9 +343,16 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
 
         <AlbumDetailModal
           album={selectedState?.album ?? null}
+          albums={activeMonth.albums}
           monthLabel={selectedState?.monthLabel ?? activeMonth.label}
           year={catalog.year}
           onClose={handleCloseAlbum}
+          onSelectAlbum={(nextAlbum) =>
+            setSelectedState((prev) => ({
+              album: nextAlbum,
+              monthLabel: prev?.monthLabel ?? activeMonth.label,
+            }))
+          }
         />
 
         <audio ref={previewAudioRef} preload="none" />

@@ -97,7 +97,7 @@ discos-2027/
 
 ### Convención de nombres y formato
 - **Meses en `data/curation.json`:** `month` numérico (`1` a `12`) y `label` con inicial mayúscula en español (`"Febrero"`, `"Marzo"`, etc.).
-- **Reseñas:** 1 a 2 líneas cortas en la voz editorial de Gian Spinali, indexadas por el **Spotify Album ID** exacto.
+- **Reseñas:** máximo **4 líneas** (idealmente 1 a 2 líneas cortas, en la voz editorial de Gian Spinali) para que la altura del modal `AlbumDetailModal` (`lg:h-[660px]`, `line-clamp-4`) nunca salte al navegar entre discos. Indexadas por el **Spotify Album ID** exacto.
 - **Álbum destacado:** `featuredAlbumId` debe coincidir con uno de los IDs incluidos en la playlist del mes.
 - **Cantidad recomendada:** curaduría de 3 a 6 discos por mes (el grid de escritorio se adapta automáticamente).
 
