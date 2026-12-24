@@ -101,7 +101,7 @@ export function AlbumDetailModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby="album-modal-title"
-            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0e0e0f] text-zinc-100 shadow-2xl outline-none lg:h-[560px]"
+            className="relative flex max-h-[92vh] w-full max-w-[860px] flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0e0e0f] text-zinc-100 shadow-2xl outline-none lg:h-[min(650px,92vh)]"
             onClick={(event) => event.stopPropagation()}
           >
             {/* Header superior limpio */}
@@ -128,17 +128,17 @@ export function AlbumDetailModal({
             </header>
 
             {/* Cuerpo en 2 columnas */}
-            <div className="no-scrollbar grid min-h-0 flex-1 grid-cols-1 gap-6 overflow-y-auto p-5 sm:p-6 lg:grid-cols-12 lg:overflow-hidden">
+            <div className="no-scrollbar grid min-h-0 flex-1 grid-cols-1 gap-6 overflow-y-auto p-5 sm:p-6 lg:grid-cols-12">
               {/* Columna izquierda: portada, identidad, notas y plataformas */}
               <div className="flex min-h-0 flex-col justify-between gap-4 lg:col-span-5">
                 <div className="flex flex-col gap-4">
                   <div className="flex flex-col items-start gap-4 sm:flex-row lg:flex-col">
-                    <div className="relative aspect-square w-36 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-zinc-950 shadow-xl lg:w-40">
+                    <div className="relative aspect-square w-36 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-zinc-950 shadow-xl lg:w-44">
                       <Image
                         src={album.coverUrl}
                         alt={`Portada de ${album.title} de ${album.artist}`}
                         fill
-                        sizes="(max-width: 1024px) 144px, 160px"
+                        sizes="(max-width: 1024px) 144px, 176px"
                         className="object-cover"
                         unoptimized={album.coverUrl.endsWith(".svg")}
                       />
@@ -163,19 +163,19 @@ export function AlbumDetailModal({
 
                   <section
                     aria-label="Notas del selector"
-                    className="flex flex-col gap-1.5 border-t border-white/10 pt-3.5"
+                    className="flex flex-col gap-1.5 border-t border-white/10 pt-4"
                   >
                     <h3 className="font-mono text-[10px] tracking-wider uppercase text-zinc-500">
                       Notas del selector
                     </h3>
-                    <p className="min-h-[4.8rem] line-clamp-4 text-pretty text-[13px] leading-snug text-zinc-200">
+                    <p className="min-h-[5.25rem] line-clamp-4 text-pretty text-[13.5px] leading-relaxed text-zinc-200">
                       {album.review}
                     </p>
                   </section>
                 </div>
 
                 {/* Plataformas circulares */}
-                <div className="flex items-center justify-between gap-4 border-t border-white/10 pt-3">
+                <div className="flex shrink-0 items-center justify-between gap-4 border-t border-white/10 pt-3.5">
                   <span className="font-mono text-xs text-zinc-400">
                     Escúchalo en
                   </span>
