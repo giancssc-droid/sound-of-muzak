@@ -140,7 +140,11 @@ export function SonicBarsStage({
 
                 {/* Cápsula central sólida con el color real de la portada */}
                 <div
-                  className="relative flex h-full w-full flex-col items-center justify-between gap-2 overflow-hidden rounded-full border px-3 py-5 sm:px-5 sm:py-6"
+                  className={`relative flex h-full w-full flex-col items-center overflow-hidden rounded-full border px-3 sm:px-5 ${
+                    isFocused
+                      ? "justify-center gap-4 py-6"
+                      : "justify-between gap-3 py-5 sm:py-6"
+                  }`}
                   style={{
                     background: `linear-gradient(180deg, ${album.palette.accent} 0%, ${album.palette.dominant} 58%, ${album.palette.muted} 100%)`,
                     borderColor: isFocused
@@ -175,24 +179,20 @@ export function SonicBarsStage({
                     }}
                   />
 
-                  {/* Número y badge superior */}
-                  <div className="relative z-10 flex w-full shrink-0 items-center justify-center gap-2 font-mono text-[11px] font-medium tabular-nums text-white/90 sm:text-xs">
-                    <span>{index + 1}</span>
-                    {album.featured && isFocused && (
-                      <span className="hidden rounded-md border border-white/25 bg-black/45 px-2 py-0.5 text-xs sm:inline">
-                        Pick del mes
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Contenido que se revela al expandir la barra */}
+                  {/* Contenido centrado al expandir la barra */}
                   {isFocused ? (
                     <motion.div
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.22, ease: EASE_OUT }}
-                      className="relative z-10 flex w-full flex-col items-center gap-2.5 px-2 text-center"
+                      className="relative z-10 flex w-full flex-col items-center justify-center gap-3 px-2 text-center"
                     >
+                      {album.featured && (
+                        <span className="hidden rounded-full border border-white/25 bg-black/45 px-2.5 py-0.5 font-mono text-[11px] font-medium text-white/95 backdrop-blur-sm sm:inline-block">
+                          Pick del mes
+                        </span>
+                      )}
+
                       <div className="relative hidden aspect-square w-20 overflow-hidden rounded-xl border border-white/25 shadow-xl sm:block lg:w-24">
                         <Image
                           src={album.coverUrl}
@@ -216,27 +216,38 @@ export function SonicBarsStage({
                       <span className="hidden max-w-full truncate rounded-lg border border-white/20 bg-black/45 px-3 py-1 font-mono text-xs text-white/95 backdrop-blur-sm sm:inline-block">
                         {album.favoriteTrack}
                       </span>
-                    </motion.div>
-                  ) : (
-                    /* Vista compacta vertical cuando la barra está en reposo */
-                    <span
-                      className="relative z-10 block min-h-0 max-h-full overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[11px] tracking-wide text-white/90 sm:text-xs"
-                      style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
-                    >
-                      {album.title}
-                    </span>
-                  )}
 
-                  {/* Pie de la barra */}
-                  <div className="relative z-10 shrink-0 font-mono text-[11px] tabular-nums text-white/80 sm:text-xs">
-                    {isFocused ? (
-                      <span className="rounded-lg bg-zinc-100 px-3 py-1 font-medium text-zinc-950">
+                      <span className="mt-1 rounded-full bg-zinc-100 px-3.5 py-1 font-mono text-[11px] font-medium text-zinc-950 sm:text-xs">
                         Abrir ↗
                       </span>
-                    ) : (
-                      <span>{album.releaseYear}</span>
-                    )}
-                  </div>
+                    </motion.div>
+                  ) : (
+                    /* Vista compacta vertical centrada cuando la barra está en reposo */
+                    <>
+                      <div className="relative z-10 flex w-full shrink-0 items-center justify-center">
+                        {album.featured ? (
+                          <span
+                            title="Pick del mes"
+                            aria-label="Pick del mes"
+                            className="h-2 w-2 rounded-full bg-white/90 shadow-[0_0_8px_rgba(255,255,255,0.65)]"
+                          />
+                        ) : (
+                          <span aria-hidden="true" className="h-2 w-2" />
+                        )}
+                      </div>
+
+                      <span
+                        className="relative z-10 block min-h-0 max-h-full overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[11px] tracking-wide text-white/90 sm:text-xs"
+                        style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+                      >
+                        {album.title}
+                      </span>
+
+                      <span className="relative z-10 shrink-0 font-mono text-[11px] tabular-nums text-white/80 sm:text-xs">
+                        {album.releaseYear}
+                      </span>
+                    </>
+                  )}
                 </div>
               </motion.div>
             </motion.button>
@@ -252,16 +263,14 @@ export function SonicBarsStage({
 
         {/* Lista rápida accesible solo en móvil */}
         <div className="flex flex-wrap gap-1.5 sm:hidden">
-          {albums.map((album, index) => (
+          {albums.map((album) => (
             <button
               key={`chip-${album.spotifyAlbumId}`}
               type="button"
               onClick={() => onSelect(album)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] tabular-nums text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span>
-                {index + 1} · {album.title}
-              </span>
+              <span>{album.title}</span>
             </button>
           ))}
         </div>

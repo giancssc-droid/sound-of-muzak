@@ -21,6 +21,12 @@ function getAppleMusicUrl(album: HydratedAlbum): string {
   return `https://music.apple.com/search?term=${term}`;
 }
 
+function getYouTubeMusicUrl(album: HydratedAlbum): string {
+  if (album.youtubeMusicUrl) return album.youtubeMusicUrl;
+  const query = encodeURIComponent(`${album.title} ${album.artist}`);
+  return `https://music.youtube.com/search?q=${query}`;
+}
+
 function getAlbumMinutes(album: HydratedAlbum): number | null {
   const totalMs = album.tracks.reduce((sum, track) => sum + track.durationMs, 0);
   if (totalMs <= 0) return null;
@@ -55,6 +61,7 @@ export function AlbumDetailModal({
 
   const totalMinutes = album ? getAlbumMinutes(album) : null;
   const appleMusicUrl = album ? getAppleMusicUrl(album) : "";
+  const youtubeMusicUrl = album ? getYouTubeMusicUrl(album) : "";
 
   return (
     <AnimatePresence>
@@ -147,26 +154,64 @@ export function AlbumDetailModal({
 
                   {/* Botones directos: Spotify y Apple Music */}
                   <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <a
-                      href={album.spotifyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Abrir ${album.title} en Spotify`}
-                      className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-zinc-100 px-3.5 py-2 font-mono text-xs font-medium text-zinc-950 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                    >
-                      Spotify
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                    <a
-                      href={appleMusicUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Abrir ${album.title} en Apple Music`}
-                      className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-3.5 py-2 font-mono text-xs font-medium text-zinc-100 transition-colors hover:border-white/30 hover:bg-white/[0.1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                    >
-                      Apple Music
-                      <span aria-hidden="true">↗</span>
-                    </a>
+                    <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+                      <span className="font-mono text-xs text-zinc-400">
+                        Escúchalo en
+                      </span>
+                      <div className="flex items-center gap-2.5">
+                        <a
+                          href={album.spotifyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Spotify"
+                          aria-label={`Escuchar ${album.title} en Spotify`}
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-zinc-100 transition-colors hover:border-[#1DB954]/60 hover:bg-[#1DB954]/15 hover:text-[#1DB954] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                            className="h-[18px] w-[18px]"
+                          >
+                            <path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12S6.2 22.5 12 22.5 22.5 17.8 22.5 12 17.8 1.5 12 1.5zm4.81 15.16a.66.66 0 0 1-.91.22c-2.49-1.52-5.63-1.87-9.33-1.02a.66.66 0 1 1-.29-1.29c4.05-.92 7.52-.53 10.31 1.18.31.19.41.6.22.91zm1.29-2.86a.83.83 0 0 1-1.14.27c-2.85-1.75-7.2-2.26-10.57-1.24a.83.83 0 0 1-.48-1.59c3.85-1.17 8.64-.6 11.92 1.42.39.24.51.75.27 1.14zm.11-2.98c-3.42-2.03-9.06-2.22-12.33-1.23a.99.99 0 0 1-.57-1.9c3.75-1.14 9.98-.92 13.91 1.41a.99.99 0 1 1-1.01 1.72z" />
+                          </svg>
+                        </a>
+                        <a
+                          href={appleMusicUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Apple Music"
+                          aria-label={`Escuchar ${album.title} en Apple Music`}
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-zinc-100 transition-colors hover:border-[#FA243C]/60 hover:bg-[#FA243C]/15 hover:text-[#FA243C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                            className="h-[18px] w-[18px]"
+                          >
+                            <path d="M18.75 3.1a.9.9 0 0 0-.77-.19l-8.4 1.68A.9.9 0 0 0 8.86 5.5v10.22a3.35 3.35 0 1 0 1.8 2.97V9.46l6.75-1.35v6.11a3.35 3.35 0 1 0 1.8 2.97V3.8a.9.9 0 0 0-.46-.7z" />
+                          </svg>
+                        </a>
+                        <a
+                          href={youtubeMusicUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="YouTube Music"
+                          aria-label={`Escuchar ${album.title} en YouTube Music`}
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-zinc-100 transition-colors hover:border-[#FF0000]/60 hover:bg-[#FF0000]/15 hover:text-[#FF3333] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                            className="h-[18px] w-[18px]"
+                          >
+                            <path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12S6.2 22.5 12 22.5 22.5 17.8 22.5 12 17.8 1.5 12 1.5zm0 16.5a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-10.7a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm-1.6 7.05V9.65L14.6 12l-4.2 2.35z" />
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
