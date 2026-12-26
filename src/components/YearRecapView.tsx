@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useMemo, useState } from "react";
 import { computeYearRecap } from "@/lib/music";
 import type { CatalogSnapshot, HydratedAlbum } from "@/types/music";
@@ -45,7 +45,7 @@ export function YearRecapView({ catalog, onSelectAlbum }: YearRecapViewProps) {
   }, [stats]);
 
   return (
-    <motion.section
+    <m.section
       key="recap-view"
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
@@ -163,7 +163,7 @@ export function YearRecapView({ catalog, onSelectAlbum }: YearRecapViewProps) {
                   </span>
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
-                  <motion.div
+                  <m.div
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
                     transition={{ duration: 0.45, ease: EASE_OUT }}
@@ -219,7 +219,7 @@ export function YearRecapView({ catalog, onSelectAlbum }: YearRecapViewProps) {
           </ul>
         </div>
       </div>
-    </motion.section>
+    </m.section>
   );
 }
 

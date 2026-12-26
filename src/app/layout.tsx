@@ -25,6 +25,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://muzak.gianspinali.com"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Muzak · Curaduría musical por Gian Spinali",
   description:
     "Contra la música de fondo. Discos elegidos a mano cada mes por Gian Spinali.",
@@ -36,6 +39,12 @@ export const metadata: Metadata = {
     siteName: "Sound of Muzak",
     locale: "es_ES",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Muzak · Curaduría musical por Gian Spinali",
+    description:
+      "Contra la música de fondo. Discos elegidos a mano cada mes por Gian Spinali.",
   },
 };
 

@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MonthTimeline } from "@/components/MonthTimeline";
 import { SonicBarsStage } from "@/components/SonicBarsStage";
@@ -131,7 +131,8 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
   );
 
   return (
-    <MotionConfig reducedMotion="user">
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
       <div
         onWheel={handleWheel}
         className={
@@ -292,7 +293,7 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
 
           <AnimatePresence mode="wait">
             {activeView === "timeline" ? (
-              <motion.main
+              <m.main
                 key={`month-${activeMonth.month}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -308,7 +309,7 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
                   }
                   onHover={setHoveredAlbum}
                 />
-              </motion.main>
+              </m.main>
             ) : (
               <main className="py-4">
                 <YearRecapView
@@ -359,6 +360,7 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
 
         <InfoModal open={infoOpen} onClose={handleCloseInfo} />
       </div>
-    </MotionConfig>
+      </MotionConfig>
+    </LazyMotion>
   );
 }

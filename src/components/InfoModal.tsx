@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 interface InfoModalProps {
@@ -123,7 +123,7 @@ export function InfoModal({ open, onClose }: InfoModalProps) {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             key="info-modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -133,7 +133,7 @@ export function InfoModal({ open, onClose }: InfoModalProps) {
             onClick={onClose}
             role="presentation"
           >
-            <motion.div
+            <m.div
               ref={panelRef}
               tabIndex={-1}
               key="info-modal-panel"
@@ -250,8 +250,8 @@ export function InfoModal({ open, onClose }: InfoModalProps) {
                   </svg>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

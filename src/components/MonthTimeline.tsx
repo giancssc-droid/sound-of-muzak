@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { memo, useMemo } from "react";
 import type { HydratedMonth, MonthNumber } from "@/types/music";
 
@@ -123,7 +123,7 @@ export const MonthTimeline = memo(function MonthTimeline({
       aria-label={`Selección mensual ${year}`}
       className="flex flex-col gap-2"
     >
-      <div className="flex items-center justify-between font-mono text-[11px] text-zinc-500 sm:text-xs">
+      <div className="flex items-center justify-between font-mono text-[11px] text-zinc-400 sm:text-xs">
         <span>Selección mensual</span>
         <span className="tabular-nums">{months.length} / 12 sesiones</span>
       </div>
@@ -158,7 +158,7 @@ export const MonthTimeline = memo(function MonthTimeline({
           )}
 
           {/* Tramo activo hasta el playhead (clip-path animado, sin reflow) */}
-          <motion.div
+          <m.div
             className="absolute inset-0"
             initial={false}
             animate={{
@@ -172,10 +172,10 @@ export const MonthTimeline = memo(function MonthTimeline({
               scale={0.5}
               baseStrokeWidth={2.4}
             />
-          </motion.div>
+          </m.div>
 
           {/* Cabezal / Playhead desplazado por transform (GPU) */}
-          <motion.div
+          <m.div
             className="absolute inset-0"
             initial={false}
             animate={{ x: `${activeProgress * 100}%` }}
@@ -191,7 +191,7 @@ export const MonthTimeline = memo(function MonthTimeline({
                 style={{ backgroundColor: activeAccent }}
               />
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* 12 nodos de mes alineados sobre la pista */}

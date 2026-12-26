@@ -1,14 +1,19 @@
 {
-  "month": 1,
-  "label": "Enero",
-  "spotifyPlaylistId": "5d6ebzlNSaE5YCwyoqsA3Q",
-  "featuredAlbumId": "16tV8wTfqPyA6Cu5dwJJPc",
-  "reviews": {
-    "16tV8wTfqPyA6Cu5dwJJPc": "Primer disco independiente de James Blake y se nota que le cayó bien salir de la disquera. Va de amor cuando todo afuera está hecho un desastre, y la verdad me acompañó todo el mes.",
-    "3J8mi01ldw6yQef6XnNVEb": "Lo hicieron de gira en hoteles, pero suena a mood chill de noche en tu cuarto para no molestar a nadie. En pacifico meten el sample de '93 'Til Infinity y queda buenísimo.",
-    "74ExA1UleSA3kSC0TyNObv": "Tiene ese aire ochentero de R&B y funk que recuerda a Michael Jackson (con Nile Rodgers y Babyface), pero en realidad es un disco sobre un amor que no se dio. Supernova está brutal.",
-    "1vhEG3tznbXm0Gi8nvCr2k": "México siempre te deja algo. Disco-funk bailable y cero pretensión, con Be My Lover pegada todo el mes.",
-    "513jv6L44NNDZQGSaPNg7S": "Una especie de Sleigh Bells británico en 2026, pero con breaks de jungle y letras de despecho. Como dice ella, feliz y triste a la vez; Danger está buenísima.",
-    "6tNAnVG8xrmMbINuWutrNy": "La vida es bella hecha disco. Cinco australianos haciendo nu-disco con onda Daft Punk y cero estrés; pones Lightenup y listo."
-  }
+  "year": 2027,
+  "months": [
+    {
+      "month": 1,
+      "label": "Enero",
+      "spotifyPlaylistId": "5d6ebzlNSaE5YCwyoqsA3Q",
+      "featuredAlbumId": "16tV8wTfqPyA6Cu5dwJJPc",
+      "reviews": {
+        "16tV8wTfqPyA6Cu5dwJJPc": "Primer disco independiente de James Blake y se nota que le cayó bien salir de la disquera. Va de amor cuando todo afuera está hecho un desastre, y la verdad me acompañó todo el mes.",
+        "3J8mi01ldw6yQef6XnNVEb": "Lo hicieron de gira en hoteles, pero suena a mood chill de noche en tu cuarto para no molestar a nadie. En pacifico meten el sample de '93 'Til Infinity y queda buenísimo.",
+        "74ExA1UleSA3kSC0TyNObv": "Tiene ese aire ochentero de R&B y funk que recuerda a Michael Jackson (con Nile Rodgers y Babyface), pero en realidad es un disco sobre un amor que no se dio. Supernova está brutal.",
+        "1vhEG3tznbXm0Gi8nvCr2k": "México siempre te deja algo. Disco-funk bailable y cero pretensión, con Be My Lover pegada todo el mes.",
+        "513jv6L44NNDZQGSaPNg7S": "Una especie de Sleigh Bells británico en 2026, pero con breaks de jungle y letras de despecho. Como dice ella, feliz y triste a la vez; Danger está buenísima.",
+        "6tNAnVG8xrmMbINuWutrNy": "La vida es bella hecha disco. Cinco australianos haciendo nu-disco con onda Daft Punk y cero estrés; pones Lightenup y listo."
+      }
+    }
+  ]
 }

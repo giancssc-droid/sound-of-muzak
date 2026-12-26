@@ -27,6 +27,29 @@ const DEFAULT_PALETTE = {
   muted: "#e2e8f0",
 };
 
+const FETCH_TIMEOUT_MS = 10_000;
+const SPOTIFY_ID_RE = /^[A-Za-z0-9]+$/;
+
+function assertSpotifyId(value, label) {
+  const str = String(value ?? "").trim();
+  if (!SPOTIFY_ID_RE.test(str)) {
+    throw new Error(`ID de Spotify inválido para ${label}: "${value}"`);
+  }
+  return str;
+}
+
+function safeHttpsUrl(raw, allowedHosts) {
+  if (!raw) return undefined;
+  try {
+    const parsed = new URL(String(raw));
+    if (parsed.protocol !== "https:") return undefined;
+    if (allowedHosts && !allowedHosts.includes(parsed.hostname)) return undefined;
+    return parsed.toString();
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * 1) Pide un token de acceso temporal usando Client Credentials.
  */
@@ -42,6 +65,7 @@ async function getSpotifyToken(clientId, clientSecret) {
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: "grant_type=client_credentials",
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
 
   if (!response.ok) {
@@ -61,10 +85,12 @@ async function getSpotifyToken(clientId, clientSecret) {
  *    consultas en lote en Development Mode.)
  */
 async function fetchAlbum(albumId, token) {
-  const response = await fetch(`https://api.spotify.com/v1/albums/${albumId}`, {
+  const safeId = assertSpotifyId(albumId, "álbum");
+  const response = await fetch(`https://api.spotify.com/v1/albums/${safeId}`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
 
   if (response.status === 403) {
@@ -93,12 +119,14 @@ async function fetchAlbum(albumId, token) {
  *     usando esa canción como Track clave automático.
  */
 async function fetchPlaylistEntries(month, token) {
+  const safePlaylistId = assertSpotifyId(month.spotifyPlaylistId, "playlist");
   const response = await fetch(
-    `https://api.spotify.com/v1/playlists/${month.spotifyPlaylistId}/items?limit=50`,
+    `https://api.spotify.com/v1/playlists/${safePlaylistId}/items?limit=50`,
     {
       headers: {
         Authorization: `Bearer ${token}`,
       },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     },
   );
 
@@ -140,10 +168,13 @@ async function fetchPlaylistEntries(month, token) {
  * 3) Descarga la portada en memoria y extrae los colores dominantes.
  */
 async function extractPalette(coverUrl) {
-  if (!coverUrl) return DEFAULT_PALETTE;
+  const safeCover = safeHttpsUrl(coverUrl, ["i.scdn.co"]);
+  if (!safeCover) return DEFAULT_PALETTE;
 
   try {
-    const response = await fetch(coverUrl);
+    const response = await fetch(safeCover, {
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
     if (!response.ok) return DEFAULT_PALETTE;
 
     const arrayBuffer = await response.arrayBuffer();
@@ -171,20 +202,38 @@ async function extractPalette(coverUrl) {
 /**
  * 3b) Busca la URL directa del álbum en Apple Music / iTunes (API pública, sin clave).
  */
-async function fetchAppleMusicUrl(title, artist) {
+async function fetchAppleMusicUrl(title, artist, expectedTrackCount = 0) {
   const query = encodeURIComponent(`${title} ${artist}`);
   try {
     const response = await fetch(
-      `https://itunes.apple.com/search?term=${query}&entity=album&limit=3`,
+      `https://itunes.apple.com/search?term=${query}&entity=album&limit=8`,
+      { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) },
     );
     if (!response.ok) return undefined;
     const data = await response.json();
-    const match = (data.results ?? []).find((item) => item.collectionViewUrl);
-    if (!match?.collectionViewUrl) return undefined;
-    return String(match.collectionViewUrl).replace(
-      "https://music.apple.com/",
-      "https://music.apple.com/",
+    const candidates = (data.results ?? []).filter((item) => item.collectionViewUrl);
+    if (candidates.length === 0) return undefined;
+
+    const fullAlbums = candidates.filter(
+      (item) =>
+        (item.trackCount ?? 0) > 1 &&
+        !/\s-\s*single$/i.test(String(item.collectionName ?? "")),
     );
+    const pool = fullAlbums.length > 0 ? fullAlbums : candidates;
+    const match =
+      expectedTrackCount > 1
+        ? pool.toSorted(
+            (a, b) =>
+              Math.abs((a.trackCount ?? 0) - expectedTrackCount) -
+              Math.abs((b.trackCount ?? 0) - expectedTrackCount),
+          )[0]
+        : pool[0];
+
+    if (!match?.collectionViewUrl) return undefined;
+    const normalized = String(match.collectionViewUrl)
+      .replace(/^http:\/\//i, "https://")
+      .replace(/^https:\/\/itunes\.apple\.com\//i, "https://music.apple.com/");
+    return safeHttpsUrl(normalized, ["music.apple.com"]);
   } catch {
     return undefined;
   }
@@ -198,6 +247,7 @@ async function fetchTrackPreviewUrl(trackName, artist) {
   try {
     const response = await fetch(
       `https://itunes.apple.com/search?term=${query}&entity=song&limit=5`,
+      { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) },
     );
     if (!response.ok) return undefined;
     const data = await response.json();
@@ -206,7 +256,51 @@ async function fetchTrackPreviewUrl(trackName, artist) {
     const exact = results.find(
       (item) => String(item.trackName ?? "").trim().toLowerCase() === target,
     );
-    return (exact ?? results[0])?.previewUrl;
+    return safeHttpsUrl((exact ?? results[0])?.previewUrl, [
+      "audio-ssl.itunes.apple.com",
+    ]);
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * 3d) Busca la URL directa del álbum en YouTube Music (sin API key, filtro de álbumes).
+ */
+async function fetchYouTubeMusicUrl(title, artist) {
+  try {
+    const response = await fetch(
+      "https://music.youtube.com/youtubei/v1/search?prettyPrint=false",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://music.youtube.com",
+          "User-Agent": "Mozilla/5.0",
+        },
+        body: JSON.stringify({
+          context: {
+            client: {
+              clientName: "WEB_REMIX",
+              clientVersion: "1.20260101.01.00",
+              hl: "en",
+              gl: "US",
+            },
+          },
+          query: `${title} ${artist}`,
+          params: "EgWKAQIYAWoKEAkQChADEAUQBA%3D%3D",
+        }),
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      },
+    );
+    if (!response.ok) return undefined;
+    const text = await response.text();
+    const playlistId = text.match(/"playlistId":"(OLAK5uy_[A-Za-z0-9_-]+)"/)?.[1];
+    if (!playlistId) return undefined;
+    return safeHttpsUrl(
+      `https://music.youtube.com/playlist?list=${playlistId}`,
+      ["music.youtube.com"],
+    );
   } catch {
     return undefined;
   }
@@ -252,8 +346,10 @@ async function main() {
     const albums = [];
 
     for (const entry of entries) {
-      const spotifyAlbum = await fetchAlbum(entry.spotifyAlbumId, token);
-      const coverUrl = spotifyAlbum.images?.[0]?.url ?? "";
+      const safeAlbumId = assertSpotifyId(entry.spotifyAlbumId, "álbum");
+      const spotifyAlbum = await fetchAlbum(safeAlbumId, token);
+      const coverUrl =
+        safeHttpsUrl(spotifyAlbum.images?.[0]?.url, ["i.scdn.co"]) ?? "";
       const artist =
         spotifyAlbum.artists?.map((a) => a.name).join(", ") ?? "Artista";
       const releaseYear = Number(
@@ -278,11 +374,25 @@ async function main() {
       }
 
       console.log(`  · Extrayendo paleta de "${spotifyAlbum.name}"...`);
-      const [palette, appleMusicUrl, previewUrl] = await Promise.all([
-        extractPalette(coverUrl),
-        fetchAppleMusicUrl(spotifyAlbum.name, artist),
-        fetchTrackPreviewUrl(entry.favoriteTrack, artist),
-      ]);
+      const [palette, appleMusicUrl, youtubeMusicUrl, previewUrl] =
+        await Promise.all([
+          extractPalette(coverUrl),
+          fetchAppleMusicUrl(
+            spotifyAlbum.name,
+            artist,
+            spotifyAlbum.total_tracks ?? tracks.length,
+          ),
+          entry.youtubeMusicUrl
+            ? Promise.resolve(
+                safeHttpsUrl(entry.youtubeMusicUrl, [
+                  "music.youtube.com",
+                  "www.youtube.com",
+                  "youtube.com",
+                ]),
+              )
+            : fetchYouTubeMusicUrl(spotifyAlbum.name, artist),
+          fetchTrackPreviewUrl(entry.favoriteTrack, artist),
+        ]);
 
       albums.push({
         spotifyAlbumId: entry.spotifyAlbumId,
@@ -294,9 +404,11 @@ async function main() {
         releaseYear: Number.isFinite(releaseYear) ? releaseYear : curation.year,
         coverUrl,
         spotifyUrl:
-          spotifyAlbum.external_urls?.spotify ??
-          `https://open.spotify.com/album/${entry.spotifyAlbumId}`,
+          safeHttpsUrl(spotifyAlbum.external_urls?.spotify, [
+            "open.spotify.com",
+          ]) ?? `https://open.spotify.com/album/${safeAlbumId}`,
         ...(appleMusicUrl ? { appleMusicUrl } : {}),
+        ...(youtubeMusicUrl ? { youtubeMusicUrl } : {}),
         ...(previewUrl ? { previewUrl } : {}),
         totalTracks: spotifyAlbum.total_tracks ?? tracks.length,
         tracks,

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useState } from "react";
 import type { HydratedAlbum } from "@/types/music";
 
@@ -79,7 +79,7 @@ export function SonicBarsStage({
             : clampedHeight;
 
           return (
-            <motion.button
+            <m.button
               key={album.spotifyAlbumId}
               type="button"
               onClick={() => onSelect(album)}
@@ -87,7 +87,7 @@ export function SonicBarsStage({
               onMouseLeave={handleLeave}
               onFocus={() => handleEnter(album)}
               onBlur={handleLeave}
-              aria-label={`Abrir ${album.title} de ${album.artist}`}
+              aria-label={`${album.title} ${album.releaseYear} — ${album.artist}`}
               initial={{ opacity: 0, scaleY: 0.92 }}
               animate={{
                 opacity: hasAnyFocus && !isFocused ? 0.45 : 1,
@@ -109,7 +109,7 @@ export function SonicBarsStage({
               className="group relative flex h-full w-[100px] shrink-0 snap-start cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto sm:min-w-16 sm:shrink sm:flex-1"
             >
               {/* Contenedor sereno en reposo, se abre a altura cómoda al enfocar */}
-              <motion.div
+              <m.div
                 className="relative flex w-full items-center justify-center"
                 animate={{
                   height: `${Math.round(displayHeight * 100)}%`,
@@ -118,7 +118,7 @@ export function SonicBarsStage({
               >
                 {/* Estelas / ecos verticales detrás de la cápsula principal */}
                 {ECHO_LAYERS.map((layer, layerIndex) => (
-                  <motion.span
+                  <m.span
                     key={`echo-${layerIndex}`}
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 rounded-full"
@@ -162,6 +162,8 @@ export function SonicBarsStage({
                       src={album.coverUrl}
                       alt=""
                       fill
+                      preload={index === 0}
+                      fetchPriority={index === 0 ? "high" : undefined}
                       sizes="(max-width: 768px) 160px, 380px"
                       className="object-cover"
                       unoptimized={album.coverUrl.endsWith(".svg")}
@@ -181,7 +183,7 @@ export function SonicBarsStage({
 
                   {/* Contenido centrado al expandir la barra */}
                   {isFocused ? (
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.22, ease: EASE_OUT }}
@@ -220,7 +222,7 @@ export function SonicBarsStage({
                       <span className="mt-1 rounded-full bg-zinc-100 px-3.5 py-1 font-mono text-[11px] font-medium text-zinc-950 sm:text-xs">
                         Abrir ↗
                       </span>
-                    </motion.div>
+                    </m.div>
                   ) : (
                     /* Vista compacta vertical centrada cuando la barra está en reposo */
                     <>
@@ -249,8 +251,8 @@ export function SonicBarsStage({
                     </>
                   )}
                 </div>
-              </motion.div>
-            </motion.button>
+              </m.div>
+            </m.button>
           );
         })}
       </div>

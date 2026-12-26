@@ -16,7 +16,7 @@
           "releaseYear": 2026,
           "coverUrl": "https://i.scdn.co/image/ab67616d0000b273884dd01508605dca727d8993",
           "spotifyUrl": "https://open.spotify.com/album/16tV8wTfqPyA6Cu5dwJJPc",
-          "appleMusicUrl": "https://music.apple.com/us/album/trying-times-a-colors-show-single/1895832124?uo=4",
+          "appleMusicUrl": "https://music.apple.com/us/album/trying-times/1880811313?uo=4",
           "totalTracks": 13,
           "tracks": [
             {
@@ -90,7 +90,8 @@
             "accent": "#b2884c",
             "muted": "#d6c1a2"
           },
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/9c/ab/ac9cabc7-c0bd-057b-47eb-b0febe7b9371/mzaf_3108607576524298371.plus.aac.p.m4a"
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/9c/ab/ac9cabc7-c0bd-057b-47eb-b0febe7b9371/mzaf_3108607576524298371.plus.aac.p.m4a",
+          "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_mkcqTNMfppM_zdf0lYU46c-vkie7iluVQ"
         },
         {
           "spotifyAlbumId": "3J8mi01ldw6yQef6XnNVEb",
@@ -175,7 +176,8 @@
             "accent": "#3cd6fc",
             "muted": "#80caf9"
           },
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/a6/f9/57a6f91e-6591-73f5-8335-a667396d3334/mzaf_14710994284487818910.plus.aac.p.m4a"
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/a6/f9/57a6f91e-6591-73f5-8335-a667396d3334/mzaf_14710994284487818910.plus.aac.p.m4a",
+          "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_nFCV0AIghOLPUxCyxN25os-tevJ3emmg8"
         },
         {
           "spotifyAlbumId": "74ExA1UleSA3kSC0TyNObv",
@@ -261,7 +263,8 @@
             "accent": "#ad8150",
             "muted": "#d5bea4"
           },
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/fa/9a/75fa9a04-5a3f-be56-a09f-129cbd0b9a0e/mzaf_15142998087895914305.plus.aac.p.m4a"
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/fa/9a/75fa9a04-5a3f-be56-a09f-129cbd0b9a0e/mzaf_15142998087895914305.plus.aac.p.m4a",
+          "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_lqa0KRzmGBFW3Xu_bvw4M9O8ZjMYA5_lU"
         },
         {
           "spotifyAlbumId": "1vhEG3tznbXm0Gi8nvCr2k",
@@ -332,7 +335,8 @@
             "accent": "#e18a1e",
             "muted": "#db92ac"
           },
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e9/cc/d2/e9ccd275-6e96-968a-e96c-72474f0f6f5c/mzaf_16149554435386794433.plus.aac.p.m4a"
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e9/cc/d2/e9ccd275-6e96-968a-e96c-72474f0f6f5c/mzaf_16149554435386794433.plus.aac.p.m4a",
+          "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_kjrHSVvB7ldpCifE4Ex0YL_MiJX4f4PnM"
         },
         {
           "spotifyAlbumId": "513jv6L44NNDZQGSaPNg7S",
@@ -428,7 +432,8 @@
             "accent": "#774837",
             "muted": "#d5b1a4"
           },
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1d/50/8e/1d508ead-3d71-6c50-ee97-02ab1285c837/mzaf_6288324296473036423.plus.aac.p.m4a"
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1d/50/8e/1d508ead-3d71-6c50-ee97-02ab1285c837/mzaf_6288324296473036423.plus.aac.p.m4a",
+          "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_koU1aEYWhMdpxXBuNJu9GC4TWPsBAjPOs"
         },
         {
           "spotifyAlbumId": "6tNAnVG8xrmMbINuWutrNy",
@@ -509,7 +514,8 @@
             "accent": "#3c84a4",
             "muted": "#bed2e0"
           },
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/56/52/41565299-949e-59ae-9f83-c7c5e1b9f59b/mzaf_3287756013832266960.plus.aac.p.m4a"
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/56/52/41565299-949e-59ae-9f83-c7c5e1b9f59b/mzaf_3287756013832266960.plus.aac.p.m4a",
+          "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_lN8SZwMNZC2A-dt-q73UpHNjy8gFM-EpM"
         }
       ]
     }

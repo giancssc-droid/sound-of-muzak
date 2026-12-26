@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useRef } from "react";
 import type { HydratedAlbum } from "@/types/music";
 
@@ -15,15 +15,45 @@ interface AlbumDetailModalProps {
 }
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const SPOTIFY_ID_RE = /^[A-Za-z0-9]+$/;
+
+function safeHttpsUrl(raw: string | undefined, allowedHosts: string[]): string | null {
+  if (!raw) return null;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== "https:") return null;
+    if (!allowedHosts.includes(parsed.hostname)) return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+function getSpotifyUrl(album: HydratedAlbum): string {
+  const valid = safeHttpsUrl(album.spotifyUrl, ["open.spotify.com"]);
+  if (valid) return valid;
+  const safeId = SPOTIFY_ID_RE.test(album.spotifyAlbumId)
+    ? album.spotifyAlbumId
+    : "";
+  return safeId
+    ? `https://open.spotify.com/album/${safeId}`
+    : "https://open.spotify.com";
+}
 
 function getAppleMusicUrl(album: HydratedAlbum): string {
-  if (album.appleMusicUrl) return album.appleMusicUrl;
+  const valid = safeHttpsUrl(album.appleMusicUrl, ["music.apple.com"]);
+  if (valid) return valid;
   const term = encodeURIComponent(`${album.title} ${album.artist}`);
   return `https://music.apple.com/search?term=${term}`;
 }
 
 function getYouTubeMusicUrl(album: HydratedAlbum): string {
-  if (album.youtubeMusicUrl) return album.youtubeMusicUrl;
+  const valid = safeHttpsUrl(album.youtubeMusicUrl, [
+    "music.youtube.com",
+    "www.youtube.com",
+    "youtube.com",
+  ]);
+  if (valid) return valid;
   const query = encodeURIComponent(`${album.title} ${album.artist}`);
   return `https://music.youtube.com/search?q=${query}`;
 }
@@ -63,8 +93,13 @@ export function AlbumDetailModal({
   }, [album, onClose]);
 
   const totalMinutes = album ? getAlbumMinutes(album) : null;
+  const spotifyUrl = album ? getSpotifyUrl(album) : "";
   const appleMusicUrl = album ? getAppleMusicUrl(album) : "";
   const youtubeMusicUrl = album ? getYouTubeMusicUrl(album) : "";
+  const safeEmbedId =
+    album && SPOTIFY_ID_RE.test(album.spotifyAlbumId)
+      ? album.spotifyAlbumId
+      : null;
 
   const currentIdx = album
     ? albums.findIndex((item) => item.spotifyAlbumId === album.spotifyAlbumId)
@@ -80,7 +115,7 @@ export function AlbumDetailModal({
   return (
     <AnimatePresence>
       {album && (
-        <motion.div
+        <m.div
           key="album-modal-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -90,7 +125,7 @@ export function AlbumDetailModal({
           onClick={onClose}
           role="presentation"
         >
-          <motion.div
+          <m.div
             ref={panelRef}
             tabIndex={-1}
             key="album-modal-panel"
@@ -181,7 +216,7 @@ export function AlbumDetailModal({
                   </span>
                   <div className="flex items-center gap-2.5">
                     <a
-                      href={album.spotifyUrl}
+                      href={spotifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       title="Spotify"
@@ -242,16 +277,18 @@ export function AlbumDetailModal({
                   <span>Spotify</span>
                 </div>
                 <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-white/12 bg-zinc-950">
-                  <iframe
-                    key={album.spotifyAlbumId}
-                    title={`Reproductor de Spotify: ${album.title}`}
-                    src={`https://open.spotify.com/embed/album/${album.spotifyAlbumId}?utm_source=generator&theme=0`}
-                    width="100%"
-                    height="100%"
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                    loading="lazy"
-                    className="block h-full w-full border-0"
-                  />
+                  {safeEmbedId && (
+                    <iframe
+                      key={safeEmbedId}
+                      title={`Reproductor de Spotify: ${album.title}`}
+                      src={`https://open.spotify.com/embed/album/${safeEmbedId}?utm_source=generator&theme=0`}
+                      width="100%"
+                      height="100%"
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                      loading="lazy"
+                      className="block h-full w-full border-0"
+                    />
+                  )}
                 </div>
               </div>
             </div>
@@ -277,8 +314,8 @@ export function AlbumDetailModal({
                 </button>
               </footer>
             )}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );
