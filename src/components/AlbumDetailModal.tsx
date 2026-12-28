@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { getAlbumDurationMinutes } from "@/lib/music";
 import type { HydratedAlbum } from "@/types/music";
 
 interface AlbumDetailModalProps {
@@ -59,9 +60,7 @@ function getYouTubeMusicUrl(album: HydratedAlbum): string {
 }
 
 function getAlbumMinutes(album: HydratedAlbum): number | null {
-  const totalMs = album.tracks.reduce((sum, track) => sum + track.durationMs, 0);
-  if (totalMs <= 0) return null;
-  return Math.round(totalMs / 60_000);
+  return getAlbumDurationMinutes(album);
 }
 
 export function AlbumDetailModal({
@@ -136,7 +135,7 @@ export function AlbumDetailModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby="album-modal-title"
-            className="relative flex max-h-[92vh] w-full max-w-[860px] flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0e0e0f] text-zinc-100 shadow-2xl outline-none lg:h-[min(650px,92vh)]"
+            className="relative flex max-h-[92vh] w-full max-w-[860px] flex-col overflow-hidden rounded-2xl border border-white/12 bg-[var(--surface-modal)] text-zinc-100 shadow-2xl outline-none lg:h-[min(650px,92vh)]"
             onClick={(event) => event.stopPropagation()}
           >
             {/* Header superior limpio */}
@@ -162,10 +161,10 @@ export function AlbumDetailModal({
               </button>
             </header>
 
-            {/* Cuerpo en 2 columnas */}
-            <div className="no-scrollbar grid min-h-0 flex-1 grid-cols-1 gap-6 overflow-y-auto p-5 sm:p-6 lg:grid-cols-12">
+            {/* Cuerpo en 1 columna con scroll en móvil, 2 columnas fijas en escritorio */}
+            <div className="no-scrollbar flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5 sm:p-6 lg:grid lg:grid-cols-12">
               {/* Columna izquierda: portada, identidad, notas y plataformas */}
-              <div className="flex min-h-0 flex-col justify-between gap-4 lg:col-span-5">
+              <div className="flex shrink-0 flex-col justify-between gap-4 lg:col-span-5 lg:min-h-0">
                 <div className="flex flex-col gap-4">
                   <div className="flex flex-col items-start gap-4 sm:flex-row lg:flex-col">
                     <div className="relative aspect-square w-36 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-zinc-950 shadow-xl lg:w-44">
@@ -189,7 +188,7 @@ export function AlbumDetailModal({
                       <p className="text-sm font-medium text-zinc-300">
                         {album.artist}
                       </p>
-                      <p className="mt-0.5 font-mono text-[11px] tabular-nums text-zinc-500">
+                      <p className="mt-0.5 font-mono text-[11px] tabular-nums text-zinc-400">
                         {album.releaseYear} · {album.totalTracks} tracks
                         {totalMinutes ? ` · ${totalMinutes} min` : ""}
                       </p>
@@ -200,7 +199,7 @@ export function AlbumDetailModal({
                     aria-label="Notas del selector"
                     className="flex flex-col gap-1.5 border-t border-white/10 pt-4"
                   >
-                    <h3 className="font-mono text-[10px] tracking-wider uppercase text-zinc-500">
+                    <h3 className="font-mono text-[10px] tracking-wider uppercase text-zinc-400">
                       Notas del selector
                     </h3>
                     <p className="min-h-[5.25rem] line-clamp-4 text-pretty text-[13.5px] leading-relaxed text-zinc-200">
@@ -271,8 +270,8 @@ export function AlbumDetailModal({
               </div>
 
               {/* Columna derecha: reproductor completo de Spotify */}
-              <div className="flex min-h-[340px] flex-col gap-2 lg:col-span-7 lg:min-h-0 lg:border-l lg:border-white/10 lg:pl-6">
-                <div className="flex shrink-0 items-center justify-between font-mono text-[10px] text-zinc-500">
+              <div className="flex h-[352px] shrink-0 flex-col gap-2 lg:col-span-7 lg:h-auto lg:min-h-0 lg:border-l lg:border-white/10 lg:pl-6">
+                <div className="flex shrink-0 items-center justify-between font-mono text-[10px] text-zinc-400">
                   <span className="tracking-wider uppercase">Reproducir álbum</span>
                   <span>Spotify</span>
                 </div>

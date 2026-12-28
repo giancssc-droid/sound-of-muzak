@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { m } from "framer-motion";
 import { useState } from "react";
+import { getAlbumDurationMinutes as resolveAlbumMinutes } from "@/lib/music";
 import type { HydratedAlbum } from "@/types/music";
 
 interface SonicBarsStageProps {
@@ -22,9 +23,7 @@ const MIN_BAR_HEIGHT = 0.5;
 const MAX_BAR_HEIGHT = 0.68;
 
 function getAlbumDurationMinutes(album: HydratedAlbum): number {
-  const totalMs = album.tracks.reduce((sum, track) => sum + track.durationMs, 0);
-  if (totalMs <= 0) return 42;
-  return Math.round(totalMs / 60_000);
+  return resolveAlbumMinutes(album) ?? 42;
 }
 
 function getHeightForDuration(minutes: number): number {
@@ -207,10 +206,10 @@ export function SonicBarsStage({
                       </div>
 
                       <div className="space-y-1">
-                        <h3 className="font-serif text-2xl leading-none tracking-tight text-white sm:text-3xl">
+                        <span className="block font-serif text-xl leading-none tracking-tight text-white sm:text-3xl">
                           {album.title}
-                        </h3>
-                        <p className="text-xs font-medium tabular-nums text-white/85 sm:text-sm">
+                        </span>
+                        <p className="text-[11px] font-medium leading-snug tabular-nums text-white/85 sm:text-sm">
                           {album.artist} · {album.releaseYear} · {durationMinutes} min
                         </p>
                       </div>
@@ -219,7 +218,7 @@ export function SonicBarsStage({
                         {album.favoriteTrack}
                       </span>
 
-                      <span className="mt-1 rounded-full bg-zinc-100 px-3.5 py-1 font-mono text-[11px] font-medium text-zinc-950 sm:text-xs">
+                      <span className="mt-1 whitespace-nowrap rounded-full bg-zinc-100 px-2.5 py-1 font-mono text-[11px] font-medium text-zinc-950 sm:px-3.5 sm:text-xs">
                         Abrir ↗
                       </span>
                     </m.div>

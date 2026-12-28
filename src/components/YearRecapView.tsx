@@ -8,7 +8,11 @@ import type { CatalogSnapshot, HydratedAlbum } from "@/types/music";
 
 interface YearRecapViewProps {
   catalog: CatalogSnapshot;
-  onSelectAlbum: (album: HydratedAlbum, monthLabel: string) => void;
+  onSelectAlbum: (
+    album: HydratedAlbum,
+    monthLabel: string,
+    monthAlbums: HydratedAlbum[],
+  ) => void;
 }
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -30,6 +34,12 @@ export function YearRecapView({ catalog, onSelectAlbum }: YearRecapViewProps) {
   // Sesiones más recientes primero
   const orderedMonths = useMemo(
     () => [...catalog.months].reverse(),
+    [catalog.months],
+  );
+
+  // Mapeo rápido mes -> lista de álbumes para mantener navegación prev/next coherente
+  const albumsByMonthLabel = useMemo(
+    () => new Map(catalog.months.map((m) => [m.label, m.albums])),
     [catalog.months],
   );
 
@@ -97,7 +107,7 @@ export function YearRecapView({ catalog, onSelectAlbum }: YearRecapViewProps) {
                   />
                   {month.label} {catalog.year}
                 </h3>
-                <span className="font-mono text-xs tabular-nums text-zinc-500">
+                <span className="font-mono text-xs tabular-nums text-zinc-400">
                   {month.albums.length}{" "}
                   {month.albums.length === 1 ? "disco" : "discos"}
                 </span>
@@ -110,7 +120,7 @@ export function YearRecapView({ catalog, onSelectAlbum }: YearRecapViewProps) {
                   <button
                     key={`archive-${month.month}-${album.spotifyAlbumId}`}
                     type="button"
-                    onClick={() => onSelectAlbum(album, month.label)}
+                    onClick={() => onSelectAlbum(album, month.label, month.albums)}
                     className="group flex cursor-pointer flex-col gap-2.5 rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                   >
                     <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-white/10 bg-zinc-950 transition-colors group-hover:border-white/30">
@@ -127,7 +137,7 @@ export function YearRecapView({ catalog, onSelectAlbum }: YearRecapViewProps) {
                       <span className="truncate font-serif text-lg leading-snug text-zinc-100 transition-colors group-hover:text-white">
                         {album.title}
                       </span>
-                      <span className="truncate font-mono text-xs tabular-nums text-zinc-500">
+                      <span className="truncate font-mono text-xs tabular-nums text-zinc-400">
                         {album.artist} · {album.releaseYear}
                       </span>
                     </div>
@@ -143,7 +153,13 @@ export function YearRecapView({ catalog, onSelectAlbum }: YearRecapViewProps) {
       <ChromaticSpectrum
         year={catalog.year}
         albums={stats.albums}
-        onSelectAlbum={onSelectAlbum}
+        onSelectAlbum={(album, monthLabel) =>
+          onSelectAlbum(
+            album,
+            monthLabel,
+            albumsByMonthLabel.get(monthLabel) ?? [album],
+          )
+        }
       />
 
       {/* Bloque analítico inferior equilibrado (sin cajas estiradas vacías) */}
@@ -157,7 +173,7 @@ export function YearRecapView({ catalog, onSelectAlbum }: YearRecapViewProps) {
               <div key={item.decade} className="flex flex-col gap-1.5">
                 <div className="flex items-baseline justify-between font-mono text-xs tabular-nums">
                   <span className="text-zinc-200">{item.decade}</span>
-                  <span className="text-zinc-500">
+                  <span className="text-zinc-400">
                     {item.count} {item.count === 1 ? "disco" : "discos"} ·{" "}
                     {item.percentage}%
                   </span>
@@ -181,7 +197,7 @@ export function YearRecapView({ catalog, onSelectAlbum }: YearRecapViewProps) {
             <h3 className="font-mono text-xs text-zinc-400">
               Artistas del archivo
             </h3>
-            <span className="font-mono text-xs tabular-nums text-zinc-500">
+            <span className="font-mono text-xs tabular-nums text-zinc-400">
               {stats.artists.length}
             </span>
           </div>
@@ -197,19 +213,24 @@ export function YearRecapView({ catalog, onSelectAlbum }: YearRecapViewProps) {
                   <button
                     type="button"
                     onClick={() =>
-                      target && onSelectAlbum(target, target.monthLabel)
+                      target &&
+                      onSelectAlbum(
+                        target,
+                        target.monthLabel,
+                        albumsByMonthLabel.get(target.monthLabel) ?? [target],
+                      )
                     }
                     className="flex w-full cursor-pointer items-center justify-between gap-3 py-2.5 text-left text-sm transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <span className="flex min-w-0 items-center gap-3">
-                      <span className="w-5 shrink-0 font-mono text-xs tabular-nums text-zinc-500">
+                      <span className="w-5 shrink-0 font-mono text-xs tabular-nums text-zinc-400">
                         {index + 1}
                       </span>
                       <span className="truncate text-zinc-200">
                         {artist.artist}
                       </span>
                     </span>
-                    <span className="shrink-0 font-mono text-xs tabular-nums text-zinc-500">
+                    <span className="shrink-0 font-mono text-xs tabular-nums text-zinc-400">
                       {artist.count}
                     </span>
                   </button>
@@ -253,7 +274,7 @@ function ChromaticSpectrum({
             </span>
           </span>
         ) : (
-          <span className="tabular-nums text-zinc-500">
+          <span className="tabular-nums text-zinc-400">
             {albums.length} portadas · selecciona una franja
           </span>
         )}
@@ -289,7 +310,7 @@ function ChromaticSpectrum({
 function SpecCell({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-1 px-5 py-3.5">
-      <dt className="font-mono text-xs text-zinc-500">{label}</dt>
+      <dt className="font-mono text-xs text-zinc-400">{label}</dt>
       <dd className="font-serif text-2xl leading-none tabular-nums tracking-tight text-zinc-100 sm:text-3xl">
         {value}
       </dd>

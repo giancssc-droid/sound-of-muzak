@@ -201,39 +201,88 @@ async function extractPalette(coverUrl) {
 
 /**
  * 3b) Busca la URL directa del álbum en Apple Music / iTunes (API pública, sin clave).
+ *     Si la búsqueda por álbum falla (p. ej. títulos con "//"), hace fallback por track clave.
  */
-async function fetchAppleMusicUrl(title, artist, expectedTrackCount = 0) {
-  const query = encodeURIComponent(`${title} ${artist}`);
+async function fetchAppleMusicUrl(
+  title,
+  artist,
+  expectedTrackCount = 0,
+  favoriteTrack = "",
+) {
+  const cleanTitle = String(title).replace(/[\/\\]+/g, " ").trim();
+  const normalizeAppleUrl = (raw) => {
+    if (!raw) return undefined;
+    const normalized = String(raw)
+      .replace(/^http:\/\//i, "https://")
+      .replace(/^https:\/\/itunes\.apple\.com\//i, "https://music.apple.com/");
+    return safeHttpsUrl(normalized, ["music.apple.com"]);
+  };
+
   try {
+    const query = encodeURIComponent(`${cleanTitle} ${artist}`);
     const response = await fetch(
       `https://itunes.apple.com/search?term=${query}&entity=album&limit=8`,
       { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) },
     );
-    if (!response.ok) return undefined;
-    const data = await response.json();
-    const candidates = (data.results ?? []).filter((item) => item.collectionViewUrl);
-    if (candidates.length === 0) return undefined;
+    if (response.ok) {
+      const data = await response.json();
+      const candidates = (data.results ?? []).filter(
+        (item) => item.collectionViewUrl,
+      );
+      if (candidates.length > 0) {
+        const fullAlbums = candidates.filter(
+          (item) =>
+            (item.trackCount ?? 0) > 1 &&
+            !/\s-\s*single$/i.test(String(item.collectionName ?? "")),
+        );
+        const pool = fullAlbums.length > 0 ? fullAlbums : candidates;
+        const match =
+          expectedTrackCount > 1
+            ? pool.toSorted(
+                (a, b) =>
+                  Math.abs((a.trackCount ?? 0) - expectedTrackCount) -
+                  Math.abs((b.trackCount ?? 0) - expectedTrackCount),
+              )[0]
+            : pool[0];
+        const url = normalizeAppleUrl(match?.collectionViewUrl);
+        if (url) return url;
+      }
+    }
 
-    const fullAlbums = candidates.filter(
-      (item) =>
-        (item.trackCount ?? 0) > 1 &&
-        !/\s-\s*single$/i.test(String(item.collectionName ?? "")),
-    );
-    const pool = fullAlbums.length > 0 ? fullAlbums : candidates;
-    const match =
-      expectedTrackCount > 1
-        ? pool.toSorted(
-            (a, b) =>
-              Math.abs((a.trackCount ?? 0) - expectedTrackCount) -
-              Math.abs((b.trackCount ?? 0) - expectedTrackCount),
-          )[0]
-        : pool[0];
-
-    if (!match?.collectionViewUrl) return undefined;
-    const normalized = String(match.collectionViewUrl)
-      .replace(/^http:\/\//i, "https://")
-      .replace(/^https:\/\/itunes\.apple\.com\//i, "https://music.apple.com/");
-    return safeHttpsUrl(normalized, ["music.apple.com"]);
+    // Fallback: buscar por track clave y resolver el álbum real por collectionId
+    if (favoriteTrack) {
+      const songQuery = encodeURIComponent(`${favoriteTrack} ${artist}`);
+      const songRes = await fetch(
+        `https://itunes.apple.com/search?term=${songQuery}&entity=song&limit=10`,
+        { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) },
+      );
+      if (songRes.ok) {
+        const songData = await songRes.json();
+        const titleLower = String(title).trim().toLowerCase();
+        const songMatch = (songData.results ?? []).find(
+          (item) =>
+            item.collectionId &&
+            (String(item.collectionName ?? "").trim().toLowerCase() ===
+              titleLower ||
+              ((item.trackCount ?? 0) > 1 &&
+                !/\s-\s*single$/i.test(String(item.collectionName ?? "")))),
+        );
+        if (songMatch?.collectionId) {
+          const lookupRes = await fetch(
+            `https://itunes.apple.com/lookup?id=${encodeURIComponent(String(songMatch.collectionId))}`,
+            { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) },
+          );
+          if (lookupRes.ok) {
+            const lookupData = await lookupRes.json();
+            const albumUrl = normalizeAppleUrl(
+              lookupData.results?.[0]?.collectionViewUrl,
+            );
+            if (albumUrl) return albumUrl;
+          }
+        }
+      }
+    }
+    return undefined;
   } catch {
     return undefined;
   }
@@ -377,11 +426,16 @@ async function main() {
       const [palette, appleMusicUrl, youtubeMusicUrl, previewUrl] =
         await Promise.all([
           extractPalette(coverUrl),
-          fetchAppleMusicUrl(
-            spotifyAlbum.name,
-            artist,
-            spotifyAlbum.total_tracks ?? tracks.length,
-          ),
+          entry.appleMusicUrl
+            ? Promise.resolve(
+                safeHttpsUrl(entry.appleMusicUrl, ["music.apple.com"]),
+              )
+            : fetchAppleMusicUrl(
+                spotifyAlbum.name,
+                artist,
+                spotifyAlbum.total_tracks ?? tracks.length,
+                entry.favoriteTrack,
+              ),
           entry.youtubeMusicUrl
             ? Promise.resolve(
                 safeHttpsUrl(entry.youtubeMusicUrl, [

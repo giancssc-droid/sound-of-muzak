@@ -4,6 +4,7 @@
   color-scheme: dark;
   --bg-base: #000000;
   --surface: #0c0c0e;
+  --surface-modal: #0e0e0f;
   --surface-elevated: #141418;
   --border-subtle: rgba(255, 255, 255, 0.08);
   --text-primary: #f4f4f2;
@@ -19,6 +20,7 @@
   --color-background: var(--bg-base);
   --color-foreground: var(--text-primary);
   --color-surface: var(--surface);
+  --color-surface-modal: var(--surface-modal);
   --color-surface-elevated: var(--surface-elevated);
   --color-muted: var(--text-muted);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

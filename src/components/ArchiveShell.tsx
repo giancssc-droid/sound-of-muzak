@@ -37,6 +37,7 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
   const [selectedState, setSelectedState] = useState<{
     album: HydratedAlbum;
     monthLabel: string;
+    albums: HydratedAlbum[];
   } | null>(null);
   const [infoOpen, setInfoOpen] = useState(false);
   const [previewSound, setPreviewSound] = useState(false);
@@ -187,8 +188,8 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
                     style={{ backgroundColor: paletteSource.palette.accent }}
                   />
                   {activeView === "timeline"
-                    ? `${activeMonth.label} · ${activeMonth.albums.length} discos`
-                    : `${catalog.months.length} sesiones · ${totalCatalogAlbums} discos`}
+                    ? `${activeMonth.label} · ${activeMonth.albums.length} ${activeMonth.albums.length === 1 ? "disco" : "discos"}`
+                    : `${catalog.months.length} ${catalog.months.length === 1 ? "sesión" : "sesiones"} · ${totalCatalogAlbums} ${totalCatalogAlbums === 1 ? "disco" : "discos"}`}
                 </span>
               </div>
 
@@ -305,7 +306,11 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
                   albums={activeMonth.albums}
                   monthLabel={activeMonth.label}
                   onSelect={(album) =>
-                    setSelectedState({ album, monthLabel: activeMonth.label })
+                    setSelectedState({
+                      album,
+                      monthLabel: activeMonth.label,
+                      albums: activeMonth.albums,
+                    })
                   }
                   onHover={setHoveredAlbum}
                 />
@@ -314,24 +319,24 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
               <main className="py-4">
                 <YearRecapView
                   catalog={catalog}
-                  onSelectAlbum={(album, monthLabel) =>
-                    setSelectedState({ album, monthLabel })
+                  onSelectAlbum={(album, monthLabel, monthAlbums) =>
+                    setSelectedState({ album, monthLabel, albums: monthAlbums })
                   }
                 />
               </main>
             )}
           </AnimatePresence>
 
-          <footer className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-3 font-mono text-[11px] text-zinc-500 sm:text-xs">
+          <footer className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-3 font-mono text-[11px] text-zinc-400 sm:text-xs">
             <div className="flex items-center gap-3">
               <span translate="no">Sound of Muzak · Gian Spinali</span>
-              <span aria-hidden="true" className="text-zinc-700">
+              <span aria-hidden="true" className="text-zinc-600">
                 /
               </span>
               <button
                 type="button"
                 onClick={() => setInfoOpen(true)}
-                className="cursor-pointer text-zinc-300 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="cursor-pointer text-zinc-200 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 Info
               </button>
@@ -344,7 +349,7 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
 
         <AlbumDetailModal
           album={selectedState?.album ?? null}
-          albums={activeMonth.albums}
+          albums={selectedState?.albums ?? activeMonth.albums}
           monthLabel={selectedState?.monthLabel ?? activeMonth.label}
           year={catalog.year}
           onClose={handleCloseAlbum}
@@ -352,6 +357,7 @@ export function ArchiveShell({ catalog }: ArchiveShellProps) {
             setSelectedState((prev) => ({
               album: nextAlbum,
               monthLabel: prev?.monthLabel ?? activeMonth.label,
+              albums: prev?.albums ?? activeMonth.albums,
             }))
           }
         />

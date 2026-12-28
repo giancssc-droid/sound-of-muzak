@@ -145,20 +145,20 @@ export function InfoModal({ open, onClose }: InfoModalProps) {
               aria-modal="true"
               aria-labelledby="info-modal-title"
               onClick={(event) => event.stopPropagation()}
-              className="relative max-h-[88vh] w-full max-w-[540px] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#0e0e0f] p-6 text-zinc-200 shadow-2xl outline-none sm:p-8"
+              className="relative max-h-[88vh] w-full max-w-[540px] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[var(--surface-modal)] p-6 text-zinc-200 shadow-2xl outline-none sm:p-8"
             >
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Cerrar información"
-                className="absolute top-5 right-5 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/14 bg-white/[0.03] font-mono text-xs text-zinc-300 transition-colors hover:border-white/35 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="absolute top-5 right-5 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/14 bg-white/[0.04] font-mono text-xs text-zinc-300 transition-colors hover:border-white/35 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 ✕
               </button>
 
               <div className="flex flex-col gap-5">
                 <div className="space-y-1.5 pr-10">
-                  <p className="font-mono text-xs tracking-wide text-zinc-500">
+                  <p className="font-mono text-xs tracking-wide text-zinc-400">
                     2027
                   </p>
                   <h2

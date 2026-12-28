@@ -214,11 +214,11 @@ export const MonthTimeline = memo(function MonthTimeline({
                 >
                   <span className="flex h-7 items-center justify-center">
                     <span
-                      className="h-1.5 w-1.5 rounded-full bg-zinc-700/80"
+                      className="h-1.5 w-1.5 rounded-full bg-zinc-600/90"
                       aria-hidden="true"
                     />
                   </span>
-                  <span className="font-mono text-[10px] text-zinc-600 sm:text-xs">
+                  <span className="font-mono text-[10px] text-zinc-500 sm:text-xs">
                     {slot.short}
                   </span>
                 </button>

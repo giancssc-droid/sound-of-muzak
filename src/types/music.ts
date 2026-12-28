@@ -5,6 +5,7 @@ export interface CuratedAlbumEntry {
   featured?: boolean;
   review: string;
   favoriteTrack: string;
+  appleMusicUrl?: string;
   youtubeMusicUrl?: string;
 }
 
@@ -48,6 +49,7 @@ export interface HydratedAlbum extends CuratedAlbumEntry {
   youtubeMusicUrl?: string;
   previewUrl?: string;
   totalTracks: number;
+  durationMinutes?: number;
   tracks: HydratedTrack[];
   palette: AlbumPalette;
 }
