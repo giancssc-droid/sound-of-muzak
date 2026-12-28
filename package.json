@@ -23,7 +23,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "node-vibrant": "^4.0.4",
-    "tailwindcss": "4.3.3",
+    "tailwindcss": "4.3.5",
     "typescript": "^5"
   }
 }
